@@ -1,0 +1,366 @@
+<section class="week" id="w9">
+<h2>9주차 · 4.1 산포도와 도수분포</h2>
+
+<p><b>4.1 산포도와 도수분포</b>: 확률변수·확률분포(4.2~)에 들어가기 전에, 자료가 평균 주위에 얼마나 흩어져 있는지를 재는 <b>분산·표준편차</b>와, 자료를 구간으로 묶어 보는 <b>도수분포</b>(상대도수·누적도수)를 배운다. 여기서 익힌 $E(x)$, $V(x)=E(x^2)-m^2$ 꼴은 4.2 이산확률변수의 평균·분산에 그대로 다시 나온다.</p>
+
+<h3 id="w9-4-1-1">4.1.1 산포도</h3>
+<p><b>산포(散布)</b> = 흩어져 퍼져 있음. <b>산포도</b>는 통계 자료에서 변량이 흩어진 정도를 나타내는 수치다. 변량이 평균에 몰려 있으면 산포도가 작고, 평균에서 멀리 떨어져 있으면 크다.</p>
+<p>국어사전에서 '고르다'는 ① 여럿 가운데서 가려내다 ② 높낮이·크기·양 등이 차이 없이 한결같다는 뜻이다. 통계에서 "성적이 고르다"는 ②의 뜻, 곧 <b>산포도(분산·표준편차)가 작다</b>는 말이다. 두 자료를 비교할 때 평균이 같아도 흩어진 정도는 다를 수 있으므로, 평균(대푯값)만으로는 자료를 다 설명할 수 없다. 예: 사하라 사막의 1월 일평균 기온은 17℃이지만 밤에는 눈이 내리기도 한다 → 평균만 보면 일교차(흩어짐)를 놓친다.</p>
+
+<p><b>강의 예</b>: 두 영화 $A$, $B$를 관람한 10명의 평점(단위: 점)이 다음과 같다. $A$: 3, 4, 3, 3, 4, 2, 2, 3, 4, 2 / $B$: 1, 2, 5, 4, 4, 3, 5, 1, 4, 1. (1) 평균은 둘 다 $\dfrac{30}{10}=3$점. (2) 분포를 점그래프로 그리면 $A$는 3 주위에 몰려 있고 $B$는 1~5에 넓게 퍼져 있다 → <b>$A$의 산포도가 더 작다</b>. (분산으로 확인하면 $A$: $\dfrac{6}{10}=0.6$, $B$: $\dfrac{24}{10}=2.4$)</p>
+<figure class="fig"><svg width="440" height="206" viewBox="0 0 440 206" role="img" aria-label="두 영화 평점의 점그래프. A는 2, 3, 4에 몰려 있고 B는 1부터 5까지 퍼져 있으며 평균은 둘 다 3"><text x="126" y="22" text-anchor="middle" class="acc">A 영화 (분산 0.6)</text><text x="336" y="22" text-anchor="middle" class="acc">B 영화 (분산 2.4)</text><line class="lt" x1="126" y1="62" x2="126" y2="152"/><line class="lt" x1="336" y1="62" x2="336" y2="152"/><line class="ln" x1="40" y1="152" x2="212" y2="152"/><line class="ln" x1="250" y1="152" x2="422" y2="152"/><circle class="ln hl" cx="94" cy="140" r="7"/><circle class="ln hl" cx="94" cy="122" r="7"/><circle class="ln hl" cx="94" cy="104" r="7"/><circle class="ln hl" cx="126" cy="140" r="7"/><circle class="ln hl" cx="126" cy="122" r="7"/><circle class="ln hl" cx="126" cy="104" r="7"/><circle class="ln hl" cx="126" cy="86" r="7"/><circle class="ln hl" cx="158" cy="140" r="7"/><circle class="ln hl" cx="158" cy="122" r="7"/><circle class="ln hl" cx="158" cy="104" r="7"/><circle class="ln hl2" cx="272" cy="140" r="7"/><circle class="ln hl2" cx="272" cy="122" r="7"/><circle class="ln hl2" cx="272" cy="104" r="7"/><circle class="ln hl2" cx="304" cy="140" r="7"/><circle class="ln hl2" cx="336" cy="140" r="7"/><circle class="ln hl2" cx="368" cy="140" r="7"/><circle class="ln hl2" cx="368" cy="122" r="7"/><circle class="ln hl2" cx="368" cy="104" r="7"/><circle class="ln hl2" cx="400" cy="140" r="7"/><circle class="ln hl2" cx="400" cy="122" r="7"/><text x="62" y="170" text-anchor="middle" class="sm">1</text><text x="94" y="170" text-anchor="middle" class="sm">2</text><text x="126" y="170" text-anchor="middle" class="sm">3</text><text x="158" y="170" text-anchor="middle" class="sm">4</text><text x="190" y="170" text-anchor="middle" class="sm">5</text><text x="272" y="170" text-anchor="middle" class="sm">1</text><text x="304" y="170" text-anchor="middle" class="sm">2</text><text x="336" y="170" text-anchor="middle" class="sm">3</text><text x="368" y="170" text-anchor="middle" class="sm">4</text><text x="400" y="170" text-anchor="middle" class="sm">5</text><text x="126" y="194" text-anchor="middle" class="mu sm">평균 3</text><text x="336" y="194" text-anchor="middle" class="mu sm">평균 3</text></svg>
+<figcaption>[강의] 평균은 같아도(둘 다 3점) 흩어진 정도가 다르다: $A$는 2~4에 몰려 있고, $B$는 1~5에 퍼져 있다.</figcaption></figure>
+
+<p><b>평균</b>: 통계 집단의 특성을 하나의 값으로 나타내는 대푯값. 변량과 도수의 곱을 모두 더한 값을 도수의 총합으로 나누며, $E(x)$ 또는 $m$으로 쓴다. 변량 $x_i$, 도수 $f_i$, 도수의 합 $N$이면</p>
+$$E(x)=\frac{(\text{변량}\times\text{도수})\text{의 합}}{\text{도수의 합}}=\frac{\sum_{i=1}^{n}x_if_i}{\sum_{i=1}^{n}f_i}=\frac{\sum_{i=1}^{n}x_if_i}{N}$$
+<p><span class="fix">※ 책 오탈자 수정: 분모가 "$\sum_{k=1}^{n}f_i$"로 인쇄됨 → 첨자를 $i$로 맞춰 $\sum_{i=1}^{n}f_i=N$</span></p>
+
+<p><b>분산</b>: 변량이 평균으로부터 떨어진 정도. 편차(변량 − 평균)의 제곱에 도수를 곱해 모두 더한 뒤 도수의 합으로 나눈다. $V(x)$ 또는 $\sigma^2(x)$로 쓴다.</p>
+$$V(x)=\sigma^2(x)=\frac{(\text{편차}^2\times\text{도수})\text{의 합}}{\text{도수의 합}}=\frac{\sum_{i=1}^{n}(x_i-m)^2f_i}{N}$$
+<p>시그마 성질로 전개하면 ($\sum x_if_i=Nm$, $\sum f_i=N$을 쓴다)</p>
+$$\frac{\sum(x_i-m)^2f_i}{N}=\frac{\sum x_i^2f_i}{N}-2m\frac{\sum x_if_i}{N}+m^2\frac{\sum f_i}{N}=\frac{\sum x_i^2f_i}{N}-2m^2+m^2=E(x^2)-m^2$$
+<p>즉 <b>분산 = (제곱의 평균) − (평균의 제곱)</b>. 편차의 평균은 항상 0이므로(양·음이 지워짐) 편차를 제곱해서 평균을 낸다.</p>
+
+<p><b>표준편차</b>: 분산의 제곱근 $\sigma(x)=\sqrt{V(x)}$. 분산은 제곱 때문에 단위가 바뀌지만(점 → 점²), 표준편차는 원래 변량의 단위로 흩어진 정도를 보여 준다. 표준편차가 크면 변량이 평균에서 멀리 흩어져 있고, 작으면 평균 주위에 모여 있다.</p>
+
+<div class="box def"><div class="lbl">정리 4-1 · 평균, 분산, 표준편차</div>
+변량을 $x_i$, 도수를 $f_i$, 도수의 합을 $N$이라고 하면
+<ul>
+<li>평균 $E(x)=m=\dfrac{\sum_{i=1}^{n}x_if_i}{N}$</li>
+<li>분산 $V(x)=\dfrac{\sum_{i=1}^{n}(x_i-m)^2f_i}{N}=\dfrac{\sum_{i=1}^{n}x_i^2f_i}{N}-m^2=E(x^2)-m^2$</li>
+<li>표준편차 $\sigma(x)=\sqrt{V(x)}$</li>
+</ul></div>
+
+<p>예: 변량 1, 2, 3, 4, 5에서 $E(x)=\dfrac{1+2+3+4+5}{5}=3$,</p>
+$$V(x)=\frac{(1-3)^2+(2-3)^2+(3-3)^2+(4-3)^2+(5-3)^2}{5}=\frac{10}{5}=2$$
+<p>공식 $E(x^2)-m^2$로 하면 $\dfrac{1^2+2^2+3^2+4^2+5^2}{5}-3^2=\dfrac{55}{5}-9=2$로 같다. 표준편차 $\sigma(x)=\sqrt2$.</p>
+
+<div class="box tip"><div class="lbl">핵심</div>
+<ul>
+<li>편차의 합(=도수를 곱한 합)은 항상 0. 모르는 편차가 있으면 "편차의 합 = 0"부터 쓴다 (A2).</li>
+<li>분산은 두 가지로 구한다: 편차 제곱의 평균 $\dfrac{\sum(x_i-m)^2f_i}{N}$ / 제곱의 평균 − 평균의 제곱 $E(x^2)-m^2$. 변량이 정수가 아닌 평균에서 멀면 뒤의 식이 빠르다.</li>
+<li>평균·분산이 주어지고 미지수 두 개 → ① 평균에서 $x+y$ ② 분산에서 $x^2+y^2$ (또는 $(x-m)^2+(y-m)^2$) → $xy=\dfrac{(x+y)^2-(x^2+y^2)}{2}$ (예제 4-2, B1).</li>
+<li>"표준편차가 $\sigma$" → 분산 $\sigma^2$으로 바꿔서 식을 세운다. $E(x^2)=V(x)+m^2$ (예제 4-3).</li>
+<li>변량을 $ax+b$로 바꾸면 평균은 $am+b$, 분산은 $a^2s^2$, 표준편차는 $|a|s$ (B3, A3). 더한 $b$는 흩어짐에 영향 없음.</li>
+<li>"성적이 고르다" = 표준편차(분산)가 작다. "우수하다" = 평균이 높다. 둘은 별개 (A4, B5).</li>
+</ul></div>
+
+<details class="ex"><summary><span class="tag">예제 4-1</span> 다음 표에서 신장의 평균을 구하라.
+<table><tr><th>신장(cm)</th><th>130~140</th><th>140~150</th><th>150~160</th><th>160~170</th><th>170~180</th></tr>
+<tr><td>인원(명)</td><td>3</td><td>6</td><td>10</td><td>7</td><td>2</td></tr></table></summary>
+<div class="sol">
+<p>각 구간의 대푯값(계급값)은 135, 145, 155, 165, 175이고 인원 합은 28명이므로</p>
+$$m=\frac{(135\times3)+(145\times6)+(155\times10)+(165\times7)+(175\times2)}{28}=\frac{405+870+1550+1155+350}{28}=\frac{4330}{28}\approx154.64$$
+<p class="ans">답: 154.64 (cm)</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-2</span> 변량 $8, x, 9, y, 10$의 평균이 8이고 분산이 2일 때, $xy$의 값을 구하라.</summary>
+<div class="sol">
+<p>평균이 8이므로 $\dfrac{8+x+9+y+10}{5}=8$ → $x+y=13$ … ①</p>
+<p>분산이 2이므로</p>
+$$\frac{(8-8)^2+(x-8)^2+(9-8)^2+(y-8)^2+(10-8)^2}{5}=2\ \Rightarrow\ (x-8)^2+(y-8)^2=5\ \cdots②$$
+<p>①에서 $y=13-x$를 ②에 넣으면 $(x-8)^2+(5-x)^2=5$ → $2x^2-26x+84=0$ → $(x-6)(x-7)=0$</p>
+<p>$x=6,\ y=7$ 또는 $x=7,\ y=6$이므로 $xy=42$.</p>
+<p>검산: 6, 7을 넣으면 $(6-8)^2+(7-8)^2=4+1=5$ ✔</p>
+<p class="ans">답: 42</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-3</span> 변량 $x_1, x_2, x_3, x_4$의 평균이 5이고 표준편차가 3일 때, 변량 ${x_1}^2, {x_2}^2, {x_3}^2, {x_4}^2$의 평균을 구하라.</summary>
+<div class="sol">
+<p>평균이 5이므로 $x_1+x_2+x_3+x_4=20$.</p>
+<p>표준편차가 3이므로 분산은 9:</p>
+$$\frac{(x_1-5)^2+(x_2-5)^2+(x_3-5)^2+(x_4-5)^2}{4}=9$$
+$${x_1}^2+{x_2}^2+{x_3}^2+{x_4}^2-10(x_1+x_2+x_3+x_4)+25\times4=36\ \Rightarrow\ {x_1}^2+\cdots+{x_4}^2=36+200-100=136$$
+<p>따라서 $\dfrac{136}{4}=34$.</p>
+<p>(빠른 풀이: $E(x^2)=V(x)+m^2=9+25=34$)</p>
+<p class="ans">답: 34</p></div></details>
+
+<h3 id="w9-4-1-2">4.1.2 도수분포</h3>
+<p><b>도수분포</b>: 변량을 일정한 폭으로 나누어 배열하는 것. 이 폭을 <b>계급의 크기</b>, 구간을 <b>계급</b>, 각 계급에 속하는 자료 수를 <b>도수</b>라 하고, 이렇게 정리한 표가 <b>도수분포표</b>다. 각 계급의 가운데 값을 <b>계급값</b>이라 한다 (예: 60 이상 70 미만 → $\dfrac{60+70}{2}=65$). 도수분포표에서 평균·분산·표준편차는 계급값을 변량으로 보고 구한다.</p>
+
+<p>[그림 4-1] 학생 8명의 성적 자료(단위: 점): 85, 64, 80, 87, 71, 65, 89, 97 → 10점 간격으로 정리 (계급의 크기 10)</p>
+<p>[표 4-1] 계급값으로 정리한 도수분포표</p>
+<table>
+<tr><th>점수(점)</th><th>계급값</th><th>학생 수(명)</th></tr>
+<tr><td>60 이상 ~ 70 미만</td><td>65</td><td>2</td></tr>
+<tr><td>70 이상 ~ 80 미만</td><td>75</td><td>1</td></tr>
+<tr><td>80 이상 ~ 90 미만</td><td>85</td><td>4</td></tr>
+<tr><td>90 이상 ~ 100 미만</td><td>95</td><td>1</td></tr>
+<tr><td>합계</td><td></td><td>8</td></tr>
+</table>
+$$E(x)=\frac{(65\times2)+(75\times1)+(85\times4)+(95\times1)}{8}=\frac{640}{8}=80$$
+$$V(x)=\frac{(65-80)^2\times2+(75-80)^2\times1+(85-80)^2\times4+(95-80)^2\times1}{8}=\frac{800}{8}=100,\qquad \sigma(x)=\sqrt{100}=10$$
+
+<figure class="fig"><svg width="400" height="214" viewBox="0 0 400 214" role="img" aria-label="성적 히스토그램. 60에서 70은 2명, 70에서 80은 1명, 80에서 90은 4명, 90에서 100은 1명"><line class="ln" x1="50" y1="180" x2="372" y2="180"/><line class="ln" x1="50" y1="180" x2="50" y2="26"/><line class="lt" x1="50" y1="145" x2="350" y2="145"/><line class="lt" x1="50" y1="110" x2="350" y2="110"/><line class="lt" x1="50" y1="75" x2="350" y2="75"/><line class="lt" x1="50" y1="40" x2="350" y2="40"/><rect class="ln hl" x="70" y="110" width="70" height="70"/><rect class="ln hl" x="140" y="145" width="70" height="35"/><rect class="ln hl" x="210" y="40" width="70" height="140"/><rect class="ln hl" x="280" y="145" width="70" height="35"/><text x="42" y="149" text-anchor="end" class="sm">1</text><text x="42" y="114" text-anchor="end" class="sm">2</text><text x="42" y="79" text-anchor="end" class="sm">3</text><text x="42" y="44" text-anchor="end" class="sm">4</text><text x="70" y="198" text-anchor="middle" class="sm">60</text><text x="140" y="198" text-anchor="middle" class="sm">70</text><text x="210" y="198" text-anchor="middle" class="sm">80</text><text x="280" y="198" text-anchor="middle" class="sm">90</text><text x="350" y="198" text-anchor="middle" class="sm">100</text><text x="385" y="198" text-anchor="middle" class="mu sm">(점)</text><text x="54" y="18" text-anchor="middle" class="mu sm">학생 수(명)</text></svg>
+<figcaption>[그림 4-2]·[그림 4-3] 성적을 나타낸 그래프: 가로축 점수(60, 70, 80, 90, 100), 세로축 학생 수. 막대 높이 2, 1, 4, 1. 계급의 양 끝값을 가로축에 쓰고 막대를 붙여 그리면 히스토그램이 된다.</figcaption></figure>
+
+<p><b>히스토그램</b>: 도수분포를 나타내는 그래프. 직사각형 개수 = 계급의 개수, 가로 길이 = 계급의 크기, 세로 길이 = 도수.</p>
+$$\text{직사각형 넓이}=(\text{각 계급의 크기})\times(\text{그 계급의 도수}),\qquad \text{직사각형 넓이의 합}=(\text{계급의 크기})\times(\text{도수의 총합})$$
+<p><span class="fix">※ 책 오탈자 수정: "그 계수의 도수" → 그 계급의 도수</span></p>
+<figure class="fig"><svg width="420" height="246" viewBox="0 0 420 246" role="img" aria-label="히스토그램 각 부분의 이름. 막대 가운데 점선이 계급값, 막대 높이가 도수, 막대 왼쪽 경계가 계급의 끝값, 막대 가로 폭이 계급의 크기"><defs><marker id="w9-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dot" d="M0 0L10 5L0 10z"/></marker></defs><line class="ln" x1="90" y1="190" x2="350" y2="190"/><rect class="ln" x="110" y="146" width="44" height="44"/><rect class="ln" x="154" y="102" width="44" height="88"/><rect class="ln hl" x="198" y="58" width="44" height="132"/><rect class="ln" x="242" y="124" width="44" height="66"/><rect class="ln" x="286" y="168" width="44" height="22"/><line class="lt" x1="220" y1="44" x2="220" y2="190"/><text x="220" y="36" text-anchor="middle" class="acc sm">계급값 (가운데)</text><line class="lt" x1="242" y1="58" x2="372" y2="58"/><line class="ln" x1="366" y1="60" x2="366" y2="188" marker-start="url(#w9-ar)" marker-end="url(#w9-ar)"/><text x="374" y="128" text-anchor="start" class="acc sm">도수</text><line class="ln" x1="198" y1="190" x2="198" y2="226"/><text x="192" y="232" text-anchor="end" class="sm">계급의 끝값</text><line class="ln" x1="200" y1="206" x2="240" y2="206" marker-start="url(#w9-ar)" marker-end="url(#w9-ar)"/><text x="248" y="232" text-anchor="start" class="sm">계급의 크기</text></svg>
+<figcaption>[그림 4-3] 히스토그램의 각 부분: 막대 가운데(점선) = 계급값, 막대 높이 = 도수, 막대 왼쪽 경계 = 계급의 끝값, 막대 가로 폭 = 계급의 크기.</figcaption></figure>
+
+<table>
+<tr><th>히스토그램</th><th>막대그래프</th></tr>
+<tr><td>가로축은 <b>연속</b> 변량 (점수, 키 등)</td><td>가로축은 <b>이산</b> 변량 또는 이름 등</td></tr>
+<tr><td>가로축에 계급의 <b>양 끝값</b>을 쓴다</td><td>가로축에 수의 값이나 이름을 쓴다</td></tr>
+<tr><td>직사각형이 붙어 있고, 가로 길이 = 계급의 크기</td><td>막대가 떨어져 있고, 가로 길이는 같게 그린다</td></tr>
+</table>
+
+<p><b>상대도수와 누적도수</b>: 상대도수는 전체 도수가 다른 두 자료를 비교할 때, 누적도수는 어떤 자료가 크기 순으로 대략 몇 번째인지 볼 때 편리하다.</p>
+
+<div class="box def"><div class="lbl">상대도수</div>
+$$\text{상대도수}=\frac{\text{그 계급의 도수}}{\text{도수의 총합}},\qquad (\text{상대도수의 총합})=1$$
+$$\text{평균}=\sum(\text{계급값})\times(\text{상대도수})$$
+</div>
+<p><span class="fix">※ 책 수정: 책은 "(평균) = (계급값) × (상대도수)"로 썼지만 각 계급의 (계급값)×(상대도수)를 모두 더한 값이 평균이다.</span></p>
+
+<p>[표 4-2] 여대생 30명 몸무게의 상대도수표</p>
+<table>
+<tr><th>몸무게(kg)</th><th>도수</th><th>상대도수</th></tr>
+<tr><td>40 ~ 45</td><td>3</td><td>$\frac{3}{30}=0.1$</td></tr>
+<tr><td>45 ~ 50</td><td>18</td><td>$\frac{18}{30}=0.6$</td></tr>
+<tr><td>50 ~ 55</td><td>9</td><td>$\frac{9}{30}=0.3$</td></tr>
+<tr><td>합계</td><td>30</td><td>1</td></tr>
+</table>
+<p>계급값 42.5, 47.5, 52.5이므로 평균 $=(42.5\times0.1)+(47.5\times0.6)+(52.5\times0.3)=4.25+28.5+15.75=48.5$ (kg)</p>
+
+<div class="box def"><div class="lbl">누적도수</div>
+도수분포표에서 첫 계급부터 그 계급까지의 도수를 차례로 더한 값. 마지막 계급의 누적도수 = 도수의 총합.<br>
+누적도수만 주어지면 <b>(그 계급의 도수) = (그 계급의 누적도수) − (바로 앞 계급의 누적도수)</b>로 도수를 되살린 뒤 평균을 구한다.
+</div>
+
+<p>[표 4-3]·[표 4-4] 학생 30명 성적의 누적도수와, 누적도수로 구한 도수</p>
+<table>
+<tr><th>성적(점)</th><th>누적도수</th><th>도수</th></tr>
+<tr><td>50 이상 ~ 60 미만</td><td>3</td><td>3</td></tr>
+<tr><td>60 이상 ~ 70 미만</td><td>10</td><td>$10-3=7$</td></tr>
+<tr><td>70 이상 ~ 80 미만</td><td>22</td><td>$22-10=12$</td></tr>
+<tr><td>80 이상 ~ 90 미만</td><td>28</td><td>$28-22=6$</td></tr>
+<tr><td>90 이상 ~ 100 미만</td><td>30</td><td>$30-28=2$</td></tr>
+<tr><td>합계</td><td>30</td><td>30</td></tr>
+</table>
+$$\text{평균}=\frac{(55\times3)+(65\times7)+(75\times12)+(85\times6)+(95\times2)}{30}=\frac{2220}{30}=74$$
+
+<div class="box tip"><div class="lbl">핵심</div>
+<ul>
+<li>도수분포표 → 반드시 <b>계급값</b>(구간 가운데)을 변량으로 쓴다. 계급의 끝값(60, 70…)을 넣으면 틀린다.</li>
+<li>계급값 $c$, 계급의 크기 $h$ → 계급은 $c-\dfrac h2\le x&lt;c+\dfrac h2$ ('이상~미만'이라 오른쪽 끝은 포함 안 함) (예제 4-4).</li>
+<li>두 집단을 합친 평균 = 총점의 합 ÷ 인원의 합. 평균끼리 그냥 더해서 2로 나누면 안 된다 (예제 4-5). 평균이 같은 두 집단을 합친 분산 = (편차² 합의 합) ÷ (인원 합) (A7).</li>
+<li>상대도수 비 = $\dfrac{\text{도수비}}{\text{전체 도수비}}$. 도수가 같으면 상대도수는 전체 도수에 반비례 (A9, B6).</li>
+<li>상대도수가 하나 빠져 있으면 "총합 = 1"로 채운다. 도수 = 상대도수 × 전체 도수 (예제 4-6, A10).</li>
+<li>도수 중 미지수 두 개 → ① 도수의 합 ② 평균 식으로 연립 (A6, A8).</li>
+</ul></div>
+
+<details class="ex"><summary><span class="tag">예제 4-4</span> 도수분포표에서 계급의 크기 5, 계급값이 37.5인 계급에 속하는 변량 $x$값의 범위를 구하라.</summary>
+<div class="sol">
+<p>계급값은 계급의 가운데이므로, 계급값에 계급 크기의 $\dfrac12$을 빼고 더한다.</p>
+$$37.5-\frac52\le x&lt;37.5+\frac52\ \Rightarrow\ 35\le x&lt;40$$
+<p><span class="fix">※ 책 수정: 책 답은 "$35\le x\le40$"이지만 이 책의 도수분포표는 '이상~미만' 계급을 쓰므로 $35\le x&lt;40$ (40은 다음 계급에 속함).</span></p>
+<p class="ans">답: $35\le x&lt;40$ (35 이상 40 미만)</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-5</span> 다음 표는 어느 회사의 입사 시험 결과로 남성과 여성의 평균과 지원자 수이다. 지원자 모두의 평균을 구하라.
+<table><tr><th></th><th>평균(점)</th><th>지원자 수(명)</th></tr>
+<tr><td>남성</td><td>75</td><td>16</td></tr>
+<tr><td>여성</td><td>60</td><td>14</td></tr></table></summary>
+<div class="sol">
+<p>평균 × 인원 = 총점. 남성 총점 $75\times16=1200$, 여성 총점 $60\times14=840$.</p>
+$$\frac{(75\times16)+(60\times14)}{16+14}=\frac{2040}{30}=68$$
+<p>(주의: $\dfrac{75+60}{2}=67.5$는 인원 차이를 무시한 값으로 틀림)</p>
+<p class="ans">답: 68점</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-6</span> 다음 표는 어느 업체에서 과외를 하고 있는 학생 20명의 성적을 조사하여 만든 상대도수분포표이다. 전체 학생의 평균을 구하라.
+<table><tr><th>성적(점)</th><th>상대도수</th></tr>
+<tr><td>50 이상 ~ 60 미만</td><td>0.05</td></tr>
+<tr><td>60 이상 ~ 70 미만</td><td>0.2</td></tr>
+<tr><td>70 이상 ~ 80 미만</td><td>0.25</td></tr>
+<tr><td>80 이상 ~ 90 미만</td><td>0.35</td></tr>
+<tr><td>90 이상 ~ 100 미만</td><td>$x$</td></tr></table></summary>
+<div class="sol">
+<p>상대도수의 총합은 1이므로 $x=1-(0.05+0.2+0.25+0.35)=0.15$.</p>
+<p>학생 수 = 상대도수 × 20: $0.05\times20=1$, $0.2\times20=4$, $0.25\times20=5$, $0.35\times20=7$, $0.15\times20=3$.</p>
+$$\frac{(55\times1)+(65\times4)+(75\times5)+(85\times7)+(95\times3)}{20}=\frac{1570}{20}=78.5$$
+<p>(빠른 풀이: $\sum$계급값×상대도수 $=2.75+13+18.75+29.75+14.25=78.5$)</p>
+<p class="ans">답: 78.5점</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-7</span> 다음 도수분포표는 영어 학원을 다니는 직장인 10명의 성적을 나타낸 것이다. 평균 $m$과 표준편차 $s$를 구하라.
+<table><tr><th>점수</th><th>0 이상 ~2 미만</th><th>2 이상 ~4 미만</th><th>4 이상 ~6 미만</th><th>6 이상 ~8 미만</th><th>8 이상 ~10 미만</th><th>합계</th></tr>
+<tr><td>명수</td><td>1</td><td>1</td><td>2</td><td>4</td><td>2</td><td>10</td></tr></table></summary>
+<div class="sol">
+<p>계급값은 1, 3, 5, 7, 9 (도수 1, 1, 2, 4, 2).</p>
+$$m=\frac{1\times1+3\times1+5\times2+7\times4+9\times2}{10}=\frac{60}{10}=6$$
+$$s^2=\frac{(1-6)^2\times1+(3-6)^2\times1+(5-6)^2\times2+(7-6)^2\times4+(9-6)^2\times2}{10}=\frac{25+9+2+4+18}{10}=\frac{58}{10}=5.8$$
+<p>$s=\sqrt{5.8}\ (\approx2.41)$</p>
+<p class="ans">답: $m=6,\ s=\sqrt{5.8}$</p></div></details>
+
+<h3 id="w9-drill">연습문제</h3>
+
+<p><b>Section 4.1 연습문제</b></p>
+
+<details class="ex drill"><summary><span class="tag">A1</span> 과외를 해주는 학생에게 수학 시험을 냈다. 5번 본 결과 평균이 82점이었다. 한 번 더 시험을 보았더니 평균이 2점이 올랐다. 이때, 마지막 본 수학 시험 성적을 구하라.</summary>
+<div class="sol">
+<p>5번의 총점 $=5\times82=410$. 마지막 점수를 $x$라 하면 6번 평균이 84점이므로</p>
+$$\frac{410+x}{6}=84\ \Rightarrow\ 410+x=504\ \Rightarrow\ x=94$$
+<p class="ans">답: 94점</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A2</span> 변량 6개의 편차가 각각 다음과 같고 표준편차가 $2\sqrt2$일 때, $ab$값을 구하라. $$-4,\ -3,\ a,\ 2,\ 3,\ b$$ ① 1 ② $-1$ ③ $-5$ ④ 3 ⑤ $-3$</summary>
+<div class="sol">
+<p>편차의 합은 0이므로 $-4-3+a+2+3+b=0$ → $a+b=2$ … ①</p>
+<p>표준편차가 $2\sqrt2$이므로 분산은 8:</p>
+$$\frac{(-4)^2+(-3)^2+a^2+2^2+3^2+b^2}{6}=8\ \Rightarrow\ 38+a^2+b^2=48\ \Rightarrow\ a^2+b^2=10\ \cdots②$$
+<p>$(a+b)^2=a^2+b^2+2ab$ → $4=10+2ab$ → $ab=-3$ (실제로 $a,b$는 3과 $-1$)</p>
+<p class="ans">답: ⑤ $-3$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A3</span> 다음 네 수의 평균이 7일 때, $a, b, c, d$의 평균을 구하라. $$2a+1,\ 2b+1,\ 2c+1,\ 2d+1$$ ① $\frac72$ ② 3 ③ $\frac52$ ④ 2 ⑤ $\frac32$</summary>
+<div class="sol">
+$$\frac{(2a+1)+(2b+1)+(2c+1)+(2d+1)}{4}=7\ \Rightarrow\ 2(a+b+c+d)+4=28\ \Rightarrow\ a+b+c+d=12$$
+<p>따라서 $\dfrac{a+b+c+d}{4}=3$. (빠른 풀이: $2m+1=7$ → $m=3$)</p>
+<p class="ans">답: ② 3</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A4</span> 다음 표를 보고 성적이 가장 고른 클래스를 찾아라.
+<table><tr><th>클래스</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><td>평균</td><td>72</td><td>77</td><td>74</td><td>75</td></tr>
+<tr><td>표준편차</td><td>5.1</td><td>10.2</td><td>6.3</td><td>8.6</td></tr></table></summary>
+<div class="sol">
+<p>"고르다" = 흩어진 정도가 작다 = 표준편차가 가장 작다. 평균은 상관없다.</p>
+<p class="ans">답: A 클래스 (표준편차 5.1)</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A5</span> 다음 자료들 중에서 표준편차가 가장 큰 것을 찾아라.<br>① 1, 5, 1, 5, 1, 5, 1, 5, 1, 5<br>② 1, 5, 1, 5, 1, 5, 3, 3, 3, 3<br>③ 2, 4, 2, 4, 2, 4, 2, 4, 2, 4<br>④ 2, 4, 2, 4, 2, 4, 3, 3, 3, 3<br>⑤ 4, 4, 4, 4, 4, 4, 4, 4, 4, 4</summary>
+<div class="sol">
+<p>①~④의 평균은 3, ⑤의 평균은 4. 분산을 구하면</p>
+<ul>
+<li>① 편차 $\pm2$가 10개: $\dfrac{4\times10}{10}=4$ → 표준편차 2</li>
+<li>② 편차 $\pm2$가 6개, 0이 4개: $\dfrac{24}{10}=2.4$ → $\sqrt{2.4}$</li>
+<li>③ 편차 $\pm1$이 10개: 1 → 1</li>
+<li>④ 편차 $\pm1$이 6개: $0.6$ → $\sqrt{0.6}$</li>
+<li>⑤ 모두 같은 값: 0</li>
+</ul>
+<p>평균에서 가장 멀리, 가장 많이 떨어진 ①이 가장 크다. (책 풀이에는 계산이 빠져 있어 보충함)</p>
+<p class="ans">답: ①</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A6</span> 도수분포표에서 평균이 7.2일 때, $2a+b$의 값을 구하라.
+<table><tr><th>변량</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th><th>합계</th></tr>
+<tr><td>도수</td><td>2</td><td>$a$</td><td>5</td><td>8</td><td>$b$</td><td>25</td></tr></table></summary>
+<div class="sol">
+<p>도수의 합: $2+a+5+8+b=25$ → $a+b=10$ … ①</p>
+$$\frac{2\times2+4a+6\times5+8\times8+10b}{25}=7.2\ \Rightarrow\ 98+4a+10b=180\ \Rightarrow\ 2a+5b=41\ \cdots②$$
+<p>②$-2\times$①: $3b=21$ → $b=7$, $a=3$. 따라서 $2a+b=6+7=13$.</p>
+<p class="ans">답: 13</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A7</span> 다음은 두 반의 수학 성적을 비교한 표이다. 두 반의 전체 수학 성적의 표준편차를 구하라. (사진 판독 불가 부분 있음)
+<table><tr><th></th><th>A반</th><th>B반</th></tr>
+<tr><td>인원(명)</td><td>45</td><td>55</td></tr>
+<tr><td>평균(점)</td><td>70</td><td>70</td></tr>
+<tr><td>표준편차</td><td>3</td><td>$\sqrt6$</td></tr></table></summary>
+<div class="sol">
+<p>(표의 왼쪽 항목 이름은 사진에서 흐려 풀이에 맞춰 읽음)</p>
+<p>두 반의 평균이 70으로 같으므로 전체 평균도 70이고, 각 반의 편차를 그대로 쓸 수 있다.</p>
+$$\text{A반 분산}=\frac{(\text{편차})^2\text{의 합}}{45}=9\ \Rightarrow\ (\text{편차})^2\text{의 합}=405$$
+$$\text{B반 분산}=\frac{(\text{편차})^2\text{의 합}}{55}=6\ \Rightarrow\ (\text{편차})^2\text{의 합}=330$$
+$$\text{전체 분산}=\frac{405+330}{100}=\frac{735}{100}=7.35,\qquad \text{표준편차}=\sqrt{7.35}$$
+<p>(평균이 다르면 이 방법은 안 된다: 그때는 $E(x^2)$를 각각 구해 합친 뒤 $-m^2$)</p>
+<p class="ans">답: $\sqrt{7.35}$ ($\approx2.71$)</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A8</span> 다음 도수분포표는 담당하고 있는 클래스 학생 20명의 실습 성적을 나타낸 것이다. 20명의 실습 성적 평균이 73.5일 때, $x+y$의 값을 구하라. ① 8 ② 7 ③ 6 ④ 5 ⑤ 4
+<table><tr><th>계급(점)</th><th>도수(명)</th></tr>
+<tr><td>50 이상 ~ 60 미만</td><td>2</td></tr>
+<tr><td>60 이상 ~ 70 미만</td><td>5</td></tr>
+<tr><td>70 이상 ~ 80 미만</td><td>8</td></tr>
+<tr><td>80 이상 ~ 90 미만</td><td>$x$</td></tr>
+<tr><td>90 이상 ~ 100 미만</td><td>$y$</td></tr>
+<tr><td>합계</td><td>20</td></tr></table></summary>
+<div class="sol">
+<p>도수의 합: $2+5+8+x+y=20$ → $x+y=5$ … ① (여기서 이미 답이 나온다)</p>
+<p>평균으로 $x, y$도 확인하면</p>
+$$\frac{55\times2+65\times5+75\times8+85x+95y}{20}=73.5\ \Rightarrow\ 1035+85x+95y=1470\ \Rightarrow\ 85x+95y=435\ \cdots②$$
+<p>②$-85\times$①: $10y=10$ → $y=1$, $x=4$.</p>
+<p class="ans">답: ④ 5</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A9</span> 전체 도수의 비가 $3:4$인 두 집단에서 어떤 계급의 도수의 비가 $5:4$일 때, 이 계급의 상대도수비를 구하라. ① $3:4$ ② $4:3$ ③ $5:3$ ④ $3:5$ ⑤ $7:4$</summary>
+<div class="sol">
+<p>상대도수 $=\dfrac{\text{도수}}{\text{전체 도수}}$. 전체 도수를 $3a,\ 4a$, 그 계급의 도수를 $5b,\ 4b$라 하면</p>
+$$\frac{5b}{3a}:\frac{4b}{4a}=\frac53:1=5:3$$
+<p class="ans">답: ③ $5:3$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A10</span> 다음 표를 보고 $x, y$를 사용하여 A, B 클래스의 전체 학생에 대한 상대도수를 구하라.
+<table><tr><th>클래스</th><th>A</th><th>B</th></tr>
+<tr><td>명수</td><td>40</td><td>30</td></tr>
+<tr><td>상대도수</td><td>$x$</td><td>$y$</td></tr></table>
+① $\dfrac{4x+3y}{7}$ ② $\dfrac{x+y}{70}$ ③ $\dfrac{70}{x+y}$ ④ $x+y$ ⑤ $\dfrac{40x+30y}{x+y}$</summary>
+<div class="sol">
+<p>도수 = 상대도수 × 전체 도수: A 클래스에서 그 계급 인원은 $40x$, B 클래스는 $30y$.</p>
+$$\frac{40x+30y}{40+30}=\frac{40x+30y}{70}=\frac{4x+3y}{7}$$
+<p>(상대도수끼리 그냥 더한 $x+y$는 틀림)</p>
+<p class="ans">답: ① $\dfrac{4x+3y}{7}$</p></div></details>
+
+<p><b>Chapter 04 연습문제 (B) — 4.1</b></p>
+
+<details class="ex drill"><summary><span class="tag">B1</span> 다음과 같이 5개의 변량의 평균이 6이고 분산이 4.4일 때, $xy$의 값을 구하라. $$4,\ 10,\ x,\ y,\ 5$$ ① 30 ② 40 ③ 50 ④ 60 ⑤ 70</summary>
+<div class="sol">
+<p>평균: $\dfrac{4+10+x+y+5}{5}=6$ → $x+y=11$</p>
+$$\frac{(4-6)^2+(10-6)^2+(x-6)^2+(y-6)^2+(5-6)^2}{5}=4.4\ \Rightarrow\ (x-6)^2+(y-6)^2=22-21=1$$
+<p>전개하면 $x^2+y^2-12(x+y)+72=1$ → $x^2+y^2=1+132-72=61$.</p>
+<p>$x^2+y^2=(x+y)^2-2xy$ → $61=121-2xy$ → $xy=30$ (실제로 $x,y$는 5와 6)</p>
+<p class="ans">답: ① 30</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B2</span> $a$km의 길을 왕복하려고 한다. 갈 때는 $m$km/시, 올 때는 $n$km/시의 속력으로 걸을 때, 평균 속력을 구하라.<br>Hint 속도와 거리: 시간 $=\dfrac{\text{거리}}{\text{속력}}$, 속력 $=\dfrac{\text{거리}}{\text{시간}}$</summary>
+<div class="sol">
+<p>전체 이동 시간 $t=\dfrac{a}{m}+\dfrac{a}{n}$, 전체 이동 거리 $2a$.</p>
+$$\text{평균 속력}=\frac{2a}{\frac{a}{m}+\frac{a}{n}}=\frac{2a}{\frac{(m+n)a}{mn}}=\frac{2mn}{m+n}$$
+<p>(속력의 평균 $\dfrac{m+n}{2}$이 아니다. 걸린 시간이 다르기 때문 = 조화평균)</p>
+<p class="ans">답: $\dfrac{2mn}{m+n}$ (km/시)</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B3</span> 변량 $x,\ y,\ z$의 평균이 $m$, 분산이 $s^2$일 때, 변량 $ax,\ ay,\ az$의 분산을 구하라. (단, $a$는 상수)</summary>
+<div class="sol">
+<p>$m=\dfrac{x+y+z}{3}$, $s^2=\dfrac{(x-m)^2+(y-m)^2+(z-m)^2}{3}$.</p>
+<p>$ax, ay, az$의 평균: $\dfrac{ax+ay+az}{3}=\dfrac{a(x+y+z)}{3}=am$
+<span class="fix">※ 책 오탈자 수정: 분자 "$ax+ay+ax$" → $ax+ay+az$</span></p>
+$$\frac{(ax-am)^2+(ay-am)^2+(az-am)^2}{3}=\frac{a^2\{(x-m)^2+(y-m)^2+(z-m)^2\}}{3}=a^2s^2$$
+<p class="ans">답: $a^2s^2$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B4</span> 다음 그림은 수학 성적을 나타낸 히스토그램이다. 평균을 구하라.
+<figure class="fig"><svg width="400" height="214" viewBox="0 0 400 214" role="img" aria-label="수학 성적 히스토그램. 60에서 70은 3명, 70에서 80은 7명, 80에서 90은 10명, 90에서 100은 2명"><line class="ln" x1="50" y1="175" x2="372" y2="175"/><line class="ln" x1="50" y1="175" x2="50" y2="26"/><line class="lt" x1="50" y1="149" x2="280" y2="149"/><line class="lt" x1="50" y1="136" x2="70" y2="136"/><line class="lt" x1="50" y1="84" x2="140" y2="84"/><line class="lt" x1="50" y1="45" x2="210" y2="45"/><rect class="ln hl" x="70" y="136" width="70" height="39"/><rect class="ln hl" x="140" y="84" width="70" height="91"/><rect class="ln hl" x="210" y="45" width="70" height="130"/><rect class="ln hl" x="280" y="149" width="70" height="26"/><text x="42" y="153" text-anchor="end" class="sm">2</text><text x="42" y="138" text-anchor="end" class="sm">3</text><text x="42" y="88" text-anchor="end" class="sm">7</text><text x="42" y="49" text-anchor="end" class="sm">10</text><text x="70" y="193" text-anchor="middle" class="sm">60</text><text x="140" y="193" text-anchor="middle" class="sm">70</text><text x="210" y="193" text-anchor="middle" class="sm">80</text><text x="280" y="193" text-anchor="middle" class="sm">90</text><text x="350" y="193" text-anchor="middle" class="sm">100</text><text x="385" y="193" text-anchor="middle" class="mu sm">(점)</text><text x="54" y="18" text-anchor="middle" class="mu sm">학생 수(명)</text></svg>
+<figcaption>성적(점) 60~70: 3명, 70~80: 7명, 80~90: 10명, 90~100: 2명</figcaption></figure></summary>
+<div class="sol">
+<table>
+<tr><th>계급(성적)</th><th>계급값</th><th>도수</th><th>계급값×도수</th></tr>
+<tr><td>60 이상 ~ 70 미만</td><td>65</td><td>3</td><td>195</td></tr>
+<tr><td>70 이상 ~ 80 미만</td><td>75</td><td>7</td><td>525</td></tr>
+<tr><td>80 이상 ~ 90 미만</td><td>85</td><td>10</td><td>850</td></tr>
+<tr><td>90 이상 ~ 100 미만</td><td>95</td><td>2</td><td>190</td></tr>
+<tr><td>합계</td><td></td><td>22</td><td>1760</td></tr>
+</table>
+$$\frac{195+525+850+190}{22}=\frac{1760}{22}=80$$
+<p>(책 그림은 80~90 막대가 10 눈금보다 조금 높게 그려져 있지만 책 풀이대로 도수 10으로 읽음)</p>
+<p class="ans">답: 80점</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B5</span> 다음 표는 두 클래스의 성적을 나타낸 것이다. 다음 설명 중 옳은 것을 찾아라.
+<table><tr><th>클래스</th><th>A</th><th>B</th></tr>
+<tr><td>평균</td><td>71</td><td>69</td></tr>
+<tr><td>분산</td><td>15</td><td>10.3</td></tr></table>
+① B 클래스가 A 클래스보다 성적이 더 우수하다.<br>② A 클래스의 분산이 B 클래스의 분산보다 크므로, A 클래스 성적이 더 우수하다.<br>③ A 클래스 성적이 더 고르다.<br>④ B 클래스 성적이 더 고르다.<br>⑤ 위의 표로는 알 수 없다.</summary>
+<div class="sol">
+<p>우수함은 평균으로 본다 → A(71)가 더 우수하므로 ① 틀림. 분산은 우수함과 관계없으므로 ② 틀림.</p>
+<p>고른 정도는 분산으로 본다 → B의 분산(10.3)이 더 작으므로 B가 더 고르다. ③ 틀림, ④ 옳음.</p>
+<p class="ans">답: ④</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B6</span> 두 제조업체 A, B의 직원 수는 각각 50명, 80명이다. 두 제조업체 직원들의 근무 기간을 조사하여 도수분포표를 만들었더니 근무기간이 5년 이상 10년 미만인 직원의 수가 같았다. 근무 기간이 5년 이상 10년 미만인 A, B 제조업체 직원의 상대도수의 비를 구하라. ① 8 : 5 ② 5 : 8 ③ 7 : 4 ④ 4 : 7 ⑤ 9 : 8</summary>
+<div class="sol">
+<p>5년 이상 10년 미만 직원 수를 A는 $K_1$명, B는 $K_2$명이라 하면 $K_1=K_2=K$.</p>
+$$\frac{K}{50}:\frac{K}{80}=\frac{1}{50}:\frac{1}{80}=80:50=8:5$$
+<p><span class="fix">※ 책 수정: 풀이에 "$\dfrac{K_1}{50}:\dfrac{K_2}{80}=\dfrac15:\dfrac18$"로 인쇄됨 → $\dfrac{1}{50}:\dfrac{1}{80}$ (10을 곱해도 비는 같아 답은 그대로).</span></p>
+<p class="ans">답: ① 8 : 5</p></div></details>
+
+<div class="box sum"><div class="lbl">9주차 한눈에 보기</div>
+<table>
+<tr><th>개념</th><th>공식</th><th>언제·주의</th></tr>
+<tr><td>평균</td><td>$E(x)=m=\dfrac{\sum x_if_i}{N}$</td><td>도수분포표는 계급값을 $x_i$로</td></tr>
+<tr><td>분산</td><td>$V(x)=\dfrac{\sum(x_i-m)^2f_i}{N}=E(x^2)-m^2$</td><td>제곱의 평균 − 평균의 제곱</td></tr>
+<tr><td>표준편차</td><td>$\sigma(x)=\sqrt{V(x)}$</td><td>원래 단위. 작을수록 "고르다"</td></tr>
+<tr><td>편차</td><td>$x_i-m$, 합은 항상 0</td><td>모르는 편차 구하기 (A2)</td></tr>
+<tr><td>변량 변환</td><td>$ax+b$: 평균 $am+b$, 분산 $a^2s^2$</td><td>A3, B3</td></tr>
+<tr><td>합친 평균</td><td>$\dfrac{m_1n_1+m_2n_2}{n_1+n_2}$</td><td>평균끼리 단순 평균 금지 (예제 4-5)</td></tr>
+<tr><td>계급값</td><td>$\dfrac{\text{계급 양 끝값의 합}}{2}$</td><td>계급 $=c-\tfrac h2\le x&lt;c+\tfrac h2$</td></tr>
+<tr><td>히스토그램</td><td>넓이 = 계급의 크기 × 도수</td><td>넓이의 합 = 계급의 크기 × 도수 총합</td></tr>
+<tr><td>상대도수</td><td>$\dfrac{\text{도수}}{\text{도수의 총합}}$, 총합 1</td><td>평균 $=\sum$계급값×상대도수, 전체 도수가 다른 집단 비교</td></tr>
+<tr><td>누적도수</td><td>도수 = 누적도수 − 앞 계급 누적도수</td><td>되살린 도수로 평균 (표 4-4)</td></tr>
+</table></div>
+</section>

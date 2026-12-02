@@ -1,0 +1,364 @@
+<section class="week" id="w10">
+<h2>10주차 · 4.2 확률변수와 확률분포</h2>
+
+<p><b>4.2 확률변수와 확률분포</b>: 시행의 결과(표본공간의 원소)에 숫자를 붙여 확률변수로 만들고, 그 값과 확률의 대응(확률분포표)을 만든 뒤 평균·분산·표준편차를 구한다. 4.1의 도수분포에서 하던 평균·분산 계산을 "상대도수 → 확률"로 바꿔서 그대로 하는 것이라고 보면 된다.</p>
+
+<h3 id="w10-1">4.2.1 확률변수와 확률분포</h3>
+<p>강의 첫 문제: 동전 한 개를 두 번 던지는 시행.</p>
+<ul>
+<li>(1) 표본공간: $S=\{HH,\ HT,\ TH,\ TT\}$</li>
+<li>(2) 앞면이 나오는 횟수를 $X$라 하면 $X$가 가지는 값은 $0,\ 1,\ 2$</li>
+</ul>
+<p>표본공간의 원소 하나하나에 실수 하나를 대응시키는 규칙이 확률변수다. "변수"라고 부르지만 실제로는 <b>원소 → 실수</b>로 보내는 함수다.</p>
+<figure class="fig"><svg width="440" height="204" viewBox="0 0 440 204" role="img" aria-label="표본공간 HH, HT, TH, TT가 앞면의 개수 2, 1, 1, 0으로 대응되는 그림"><defs><marker id="w10-ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dot" d="M0 0L10 5L0 10z"/></marker></defs><text x="100" y="22" text-anchor="middle" class="acc">표본공간 S</text><text x="345" y="22" text-anchor="middle" class="acc">실수 (X의 값)</text><rect class="ln hl" x="40" y="32" width="120" height="136" rx="14"/><rect class="ln hl2" x="290" y="32" width="110" height="136" rx="14"/><text x="100" y="61" text-anchor="middle">HH</text><text x="100" y="91" text-anchor="middle">HT</text><text x="100" y="121" text-anchor="middle">TH</text><text x="100" y="151" text-anchor="middle">TT</text><text x="345" y="61" text-anchor="middle">2</text><text x="345" y="106" text-anchor="middle">1</text><text x="345" y="151" text-anchor="middle">0</text><line class="ln" x1="128" y1="56" x2="326" y2="56" marker-end="url(#w10-ar1)"/><line class="ln" x1="128" y1="86" x2="326" y2="100" marker-end="url(#w10-ar1)"/><line class="ln" x1="128" y1="116" x2="326" y2="102" marker-end="url(#w10-ar1)"/><line class="ln" x1="128" y1="146" x2="326" y2="146" marker-end="url(#w10-ar1)"/><text x="220" y="194" text-anchor="middle" class="sm">X(HH)=2, X(HT)=X(TH)=1, X(TT)=0</text></svg>
+<figcaption>확률변수 = 표본공간의 원소를 실수로 보내는 대응. 서로 다른 원소(HT, TH)가 같은 값 1로 가도 된다.</figcaption></figure>
+
+<div class="box def"><div class="lbl">정의 · 확률변수, 이산확률변수</div>
+<ul>
+<li><b>확률변수</b>: 표본공간 안에 있는 원소를 실수로 대응시킨 것. 한 시행에서 표본공간의 각 원소에 하나의 실수값을 대응시키고, 그 값을 가질 확률이 각각 정해지는 변수 $X$.</li>
+<li><b>이산확률변수</b>: 확률변수 $X$가 유한개의 값 $x_1,x_2,\cdots,x_n$을 가질 때(셀 수 있는 값만 가질 때).</li>
+<li>$X$가 어떤 값 $x$를 가질 확률을 기호로 $P(X=x)$라 쓴다.</li>
+</ul></div>
+
+<p>교재 예: 사과 3개, 귤 4개가 든 상자에서 2개를 임의로 꺼낼 때 나오는 귤의 개수를 $X$라 하면</p>
+$$P(X=2)=\frac{{}_4C_2}{{}_7C_2}=\frac{6}{21}=\frac27$$
+<p>같은 방법으로 $P(X=0)=\dfrac{{}_3C_2}{{}_7C_2}=\dfrac{3}{21}=\dfrac17$, $P(X=1)=\dfrac{{}_3C_1\times{}_4C_1}{{}_7C_2}=\dfrac{12}{21}=\dfrac47$. 세 확률의 합은 $\dfrac{3+12+6}{21}=1$.</p>
+
+<div class="box def"><div class="lbl">정의 · 확률분포, 확률분포표</div>
+변수 $X$가 취할 수 있는 모든 값 $x_1,x_2,\cdots,x_n$과 각각을 취할 확률 $p_1,p_2,\cdots,p_n$의 대응 관계를 $X$의 <b>확률분포</b>라 하고, 이것을 표로 나타낸 것을 <b>확률분포표</b>라 한다.
+<table>
+<tr><th>$X$</th><td>$x_1$</td><td>$x_2$</td><td>$x_3$</td><td>$\cdots$</td><td>$x_n$</td><td>합계</td></tr>
+<tr><th>$P(X=x_i)$</th><td>$p_1$</td><td>$p_2$</td><td>$p_3$</td><td>$\cdots$</td><td>$p_n$</td><td>1</td></tr>
+</table>
+<p>$X$가 $a$ 이상 $b$ 이하의 값을 취할 확률은 $P(a\le X\le b)$로 쓴다. 각 확률은 0 이상 1 이하이고, 모든 확률의 합은 항상 1이다.</p>
+<span class="fix">※ 책 수정: 원문은 "$P(a\le x\le b)$", "확률변수는 $0\le X$, $X\le1$인 값을 가진다"로 인쇄됨. 0 이상 1 이하인 것은 확률변수 $X$가 아니라 확률 $p_i$다($0\le p_i\le1$). 기호도 $P(a\le X\le b)$가 맞다.</span>
+</div>
+
+<p>강의 문제 (3)·(4): 동전 두 번 던지기에서 앞면의 횟수 $X$의 확률분포.</p>
+<table>
+<tr><th>$X$</th><td>0</td><td>1</td><td>2</td><td>합계</td></tr>
+<tr><th>$P(X=x)$</th><td>$\frac14$</td><td>$\frac24$</td><td>$\frac14$</td><td>1</td></tr>
+</table>
+<p>식 하나로 쓰면(확률질량함수) $P(X=x)={}_2C_x\left(\dfrac12\right)^2\ (x=0,1,2)$. 그래프는 각 값 위에 확률만큼의 막대를 세운다.</p>
+<figure class="fig"><svg width="420" height="206" viewBox="0 0 420 206" role="img" aria-label="X가 0, 1, 2일 때 확률 1/4, 1/2, 1/4인 막대그래프"><line class="ln" x1="40" y1="170" x2="390" y2="170"/><line class="ln" x1="60" y1="185" x2="60" y2="28"/><line class="lt" x1="60" y1="110" x2="310" y2="110"/><line class="lt" x1="60" y1="50" x2="220" y2="50"/><rect class="ln hl" x="115" y="110" width="30" height="60"/><rect class="ln hl" x="205" y="50" width="30" height="120"/><rect class="ln hl" x="295" y="110" width="30" height="60"/><text x="52" y="114" text-anchor="end" class="sm">1/4</text><text x="52" y="54" text-anchor="end" class="sm">1/2</text><text x="130" y="188" text-anchor="middle">0</text><text x="220" y="188" text-anchor="middle">1</text><text x="310" y="188" text-anchor="middle">2</text><text x="66" y="24" class="sm">P(X=x)</text><text x="396" y="174" class="mu">x</text><text x="300" y="40" text-anchor="middle" class="acc sm">막대 높이의 합 = 1</text></svg>
+<figcaption>동전 두 번에서 앞면 횟수 $X$의 확률분포 그래프. 가운데(1)가 가장 높고 좌우 대칭이다.</figcaption></figure>
+
+<p>[참고] 도수분포와 확률분포는 같은 틀이다 (4.1에서 배운 것과 1:1 대응).</p>
+<table>
+<tr><th>도수분포 (4.1)</th><th></th><th>확률분포 (4.2)</th></tr>
+<tr><td>변량(계급값)</td><td>$\leftrightarrow$</td><td>확률변수 $X$가 갖는 값 $x_i$</td></tr>
+<tr><td>상대도수 (합 = 1)</td><td>$\leftrightarrow$</td><td>확률 $p_i$ (합 = 1)</td></tr>
+<tr><td>도수분포표의 평균·분산</td><td>$\leftrightarrow$</td><td>확률분포의 평균(기댓값)·분산</td></tr>
+</table>
+
+<div class="box def"><div class="lbl">정리 4-2 · 확률분포의 성질</div>
+$P(X=x_i)=p_i\ (i=1,2,\cdots,n)$일 때
+<ul>
+<li>① $0\le p_i\le1$</li>
+<li>② $p_1+p_2+\cdots+p_n=\displaystyle\sum_{i=1}^{n}p_i=1$</li>
+<li>③ $P(X=x_i\ \text{또는}\ X=x_j)=P(X=x_i)+P(X=x_j)=p_i+p_j$ (단, $i\ne j$)</li>
+<li>④ $P(a\le X\le b)=\displaystyle\sum_{a\le x_i\le b}P(X=x_i)$ ($a$와 $b$ 사이 값들의 확률을 모두 더함)</li>
+</ul>
+<span class="fix">※ 책 수정: ④가 원문에는 "$P(a\le x\le b)=\sum_{X=a}^{b}P(X=x)$"로 인쇄됨. 대문자·소문자가 뒤바뀐 표기다.</span>
+</div>
+
+<div class="box tip"><div class="lbl">핵심</div>
+<ul>
+<li>미지수가 든 확률분포표 → 무조건 <b>확률의 합 = 1</b>로 식을 세운다. 나온 값이 $0\le p_i\le1$을 만족하는지(음수·1 초과 버리기) 꼭 확인.</li>
+<li>$P(X=x)=kx$처럼 식으로 주어지면 $\sum$로 더해서 1로 놓는다. $\sum_{x=1}^{n}x=\dfrac{n(n+1)}{2}$, $\sum_{x=1}^{n}x^2=\dfrac{n(n+1)(2n+1)}{6}$.</li>
+<li>"$X<2$", "$4&lt;X\le99$" 같은 범위 확률 → 해당 값들의 확률을 더한다. 더할 게 많으면 <b>여사건</b>($1-$나머지)이 빠르다.</li>
+</ul></div>
+
+<details class="ex"><summary><span class="tag">예제 4-8</span> 확률변수 $X$의 확률분포가 다음과 같을 때, 양수 $a$의 값을 구하라. $$\begin{array}{c|cccc}X&-1&0&1&2\\\hline P(X=x_i)&a^2&\frac18&\frac38&\frac a2\end{array}$$</summary>
+<div class="sol">
+<p>확률의 합이 1이므로</p>
+$$a^2+\frac18+\frac38+\frac a2=1\ \Rightarrow\ a^2+\frac a2-\frac12=0\ \Rightarrow\ 2a^2+a-1=0$$
+$$(2a-1)(a+1)=0\quad\Rightarrow\quad a=\frac12\ \text{또는}\ a=-1$$
+<p>$a$는 양수이므로 $a=\dfrac12$. 확인: $\dfrac14+\dfrac18+\dfrac38+\dfrac14=1$ ✔</p>
+<p class="ans">답: $a=\dfrac12$</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-9</span> 확률변수 $X$가 확률분포 $P(X=x)=kx$를 따를 때, 상수 $k$의 값을 구하라. (단, $X=1,2,\cdots,10$)</summary>
+<div class="sol">
+<p>확률의 합이 1이므로</p>
+$$\sum_{x=1}^{10}P(X=x)=\sum_{x=1}^{10}kx=k\sum_{x=1}^{10}x=k\times\frac{10\times11}{2}=55k=1$$
+<p>$\therefore k=\dfrac1{55}$ <span class="fix">※ 책 수정: 풀이 첫 줄의 시그마 첨자가 "$k=1$"로 인쇄됨. $k$는 상수이므로 $x=1$이 맞다.</span></p>
+<p class="ans">답: $k=\dfrac1{55}$</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-10</span> 확률변수 $X$가 취할 수 있는 값이 0, 1, 2, 3이고 그 확률이 다음과 같을 때, $a+b$의 값을 구하라. $$\begin{array}{c|cccc}X&0&1&2&3\\\hline P(X=x)&\frac18&a&b&\frac14\end{array}$$</summary>
+<div class="sol">
+<p>전체 확률의 합은 1이므로</p>
+$$\frac18+a+b+\frac14=1\ \Rightarrow\ a+b=1-\frac38=\frac58$$
+<p class="ans">답: $a+b=\dfrac58$</p></div></details>
+
+<h3 id="w10-2">4.2.2 이산확률변수의 평균, 분산, 표준편차</h3>
+<p>강의 도입: 산술평균을 확률표로 다시 써 보면 평균의 정의가 바로 나온다.</p>
+<ul>
+<li>(1) 1, 2, 3, 4, 5, 6의 산술평균: $m=\dfrac{1+2+\cdots+6}{6}=1\times\dfrac16+2\times\dfrac16+\cdots+6\times\dfrac16=\dfrac{21}{6}=\dfrac72$. 각 숫자가 나올 확률이 $\dfrac16$인 확률표의 $\sum x\,p$와 같다.</li>
+<li>(2) 1, 2, 3, 3, 5, 5의 산술평균: 값 $Y$는 1, 2, 3, 5이고 확률은 $\dfrac16,\dfrac16,\dfrac26,\dfrac26$.<br>
+$m=1\times\dfrac16+2\times\dfrac16+3\times\dfrac26+5\times\dfrac26=\dfrac{1+2+6+10}{6}=\dfrac{19}{6}$ (산술평균 $\dfrac{19}{6}$과 같다)</li>
+</ul>
+<p>즉, 이산확률변수의 평균은 <b>가질 수 있는 모든 값과 그에 대응하는 확률을 곱해서 더한 값</b>이다. 평균을 <b>기댓값</b>이라고도 하며 $E(X)$ 또는 $m$으로 쓴다.</p>
+
+<div class="box def"><div class="lbl">정리 4-3 · 이산확률변수 $X$의 평균, 분산, 표준편차</div>
+이산확률변수 $X$에서 $P(X=x_i)=p_i\ (i=1,2,\cdots,n)$일 때
+<ul>
+<li>평균(기댓값) $E(X)=m=x_1p_1+x_2p_2+\cdots+x_np_n=\displaystyle\sum_{i=1}^{n}x_ip_i$</li>
+<li>분산 $V(X)=E\{(X-m)^2\}=\displaystyle\sum_{i=1}^{n}(x_i-m)^2p_i=\sum_{i=1}^{n}{x_i}^2p_i-m^2=E(X^2)-\{E(X)\}^2$</li>
+<li>표준편차 $\sigma(X)=\sqrt{V(X)}=\sqrt{\displaystyle\sum_{i=1}^{n}{x_i}^2p_i-m^2}$</li>
+</ul>
+<span class="fix">※ 책 표기: 본문에서 평균을 $E(x)$, $V(x)$, $\sigma(x)$처럼 소문자로 섞어 씀. 확률변수는 대문자 $X$로 쓰는 것이 맞다.</span>
+</div>
+
+<p>교재 예: 동전 3개를 던져 앞면이 나오는 개수 $X$. 8가지 경우 HHH(3), HHT·HTH·THH(2), HTT·THT·TTH(1), TTT(0)를 세면</p>
+<table>
+<tr><th>$X$</th><td>0</td><td>1</td><td>2</td><td>3</td><td>합계</td></tr>
+<tr><th>$P(X=x_i)$</th><td>$\frac18$</td><td>$\frac38$</td><td>$\frac38$</td><td>$\frac18$</td><td>1</td></tr>
+</table>
+$$E(X)=0\times\frac18+1\times\frac38+2\times\frac38+3\times\frac18=\frac{12}{8}=\frac32$$
+$$V(X)=\left(0^2\times\frac18+1^2\times\frac38+2^2\times\frac38+3^2\times\frac18\right)-\left(\frac32\right)^2=\frac{24}{8}-\frac94=\frac34$$
+$$\sigma(X)=\sqrt{\frac34}=\frac{\sqrt3}{2}$$
+<figure class="fig"><svg width="420" height="214" viewBox="0 0 420 214" role="img" aria-label="동전 3개 앞면 개수의 확률분포 막대그래프와 평균 3/2 위치의 받침점"><line class="ln" x1="40" y1="170" x2="390" y2="170"/><line class="ln" x1="60" y1="170" x2="60" y2="30"/><line class="lt" x1="60" y1="130" x2="325" y2="130"/><line class="lt" x1="60" y1="50" x2="255" y2="50"/><rect class="ln hl" x="85" y="130" width="30" height="40"/><rect class="ln hl" x="155" y="50" width="30" height="120"/><rect class="ln hl" x="225" y="50" width="30" height="120"/><rect class="ln hl" x="295" y="130" width="30" height="40"/><text x="52" y="134" text-anchor="end" class="sm">1/8</text><text x="52" y="54" text-anchor="end" class="sm">3/8</text><text x="100" y="190" text-anchor="middle">0</text><text x="170" y="190" text-anchor="middle">1</text><text x="240" y="190" text-anchor="middle">2</text><text x="310" y="190" text-anchor="middle">3</text><path class="ln hl2" d="M205 172L195 186L215 186z"/><text x="205" y="206" text-anchor="middle" class="acc sm">E(X)=3/2</text><text x="66" y="24" class="sm">P(X=x)</text><text x="396" y="174" class="mu">x</text><text x="330" y="44" text-anchor="middle" class="mu sm">평균 = 균형이 맞는 점</text></svg>
+<figcaption>[표 4-6]의 그래프. 막대를 무게로 보면 $E(X)=\dfrac32$ 위치에서 균형이 맞는다(무게중심).</figcaption></figure>
+
+<p><b>평균, 분산, 표준편차의 성질</b>: 확률변수 $X$를 $Y=aX+b$로 바꾸면</p>
+$$E(aX+b)=\sum_{i=1}^{n}(ax_i+b)p_i=a\sum_{i=1}^{n}x_ip_i+b\sum_{i=1}^{n}p_i=aE(X)+b$$
+<p>$Y$의 평균이 $am+b$($m=E(X)$)이므로</p>
+$$V(aX+b)=\sum_{i=1}^{n}\{(ax_i+b)-(am+b)\}^2p_i=\sum_{i=1}^{n}a^2(x_i-m)^2p_i=a^2V(X)$$
+$$\sigma(aX+b)=\sqrt{V(aX+b)}=\sqrt{a^2V(X)}=|a|\,\sigma(X)$$
+<p><span class="fix">※ 책 수정: 원문 유도 첫 줄 "$\sum(ax_i+b-m)^2p_i$"의 $m$은 $Y$의 평균($am+b$)이어야 하는데 $X$의 평균 $m$과 같은 기호를 써서 헷갈린다. 또 "$\sigma(aX+b)=\sqrt{V(X)}$"는 $\sqrt{V(aX+b)}$의 오타. 결과식은 맞다.</span></p>
+
+<div class="box def"><div class="lbl">정리 4-4 · 평균, 분산, 표준편차의 성질</div>
+확률변수 $X$와 임의의 상수 $a,b$에 대하여
+<ul>
+<li>평균 $E(aX+b)=aE(X)+b$</li>
+<li>분산 $V(aX+b)=a^2V(X)$</li>
+<li>표준편차 $\sigma(aX+b)=|a|\,\sigma(X)$</li>
+</ul>
+예: $E(X)=2$, $V(X)=3$이면 $E(3X+2)=3\times2+2=8$, $V(-2X+1)=(-2)^2\times3=12$
+<span class="fix">※ 책 표기: 분산·표준편차 식이 "$V(ax+b)=a^2V(x)$"처럼 소문자로 인쇄됨.</span>
+</div>
+
+<figure class="fig"><svg width="440" height="214" viewBox="0 0 440 214" role="img" aria-label="X의 값 0,1,2를 3만큼 옮기면 퍼짐은 그대로, 2배 하면 퍼짐도 2배가 되는 그림"><rect class="hl" x="40" y="38" width="80" height="24" rx="4"/><rect class="hl" x="160" y="98" width="80" height="24" rx="4"/><rect class="hl2" x="40" y="158" width="160" height="24" rx="4"/><line class="ln" x1="30" y1="50" x2="270" y2="50"/><line class="ln" x1="30" y1="110" x2="270" y2="110"/><line class="ln" x1="30" y1="170" x2="270" y2="170"/><circle class="dot" cx="40" cy="50" r="5"/><circle class="dot" cx="80" cy="50" r="5"/><circle class="dot" cx="120" cy="50" r="5"/><circle class="dot" cx="160" cy="110" r="5"/><circle class="dot" cx="200" cy="110" r="5"/><circle class="dot" cx="240" cy="110" r="5"/><circle class="dot" cx="40" cy="170" r="5"/><circle class="dot" cx="120" cy="170" r="5"/><circle class="dot" cx="200" cy="170" r="5"/><text x="40" y="78" text-anchor="middle" class="mu sm">0</text><text x="80" y="78" text-anchor="middle" class="mu sm">1</text><text x="120" y="78" text-anchor="middle" class="mu sm">2</text><text x="160" y="138" text-anchor="middle" class="mu sm">3</text><text x="200" y="138" text-anchor="middle" class="mu sm">4</text><text x="240" y="138" text-anchor="middle" class="mu sm">5</text><text x="40" y="198" text-anchor="middle" class="mu sm">0</text><text x="120" y="198" text-anchor="middle" class="mu sm">2</text><text x="200" y="198" text-anchor="middle" class="mu sm">4</text><text x="20" y="28" class="acc sm">X</text><text x="20" y="92" class="acc sm">X+3</text><text x="20" y="152" class="acc sm">2X</text><text x="285" y="54" class="sm">평균 1, 폭 2</text><text x="285" y="106" class="sm">평균 +3, 폭 그대로</text><text x="285" y="124" class="mu sm">→ V 변화 없음</text><text x="285" y="166" class="sm">평균 ×2, 폭 ×2</text><text x="285" y="184" class="mu sm">→ σ ×2, V ×4</text></svg>
+<figcaption>더하기($+b$)는 분포를 옮기기만 하니 퍼짐(분산)은 그대로, 곱하기($\times a$)는 퍼짐을 $|a|$배로 늘리니 분산은 $a^2$배.</figcaption></figure>
+
+<div class="box tip"><div class="lbl">핵심 · 함정</div>
+<ul>
+<li>분산은 <b>"제곱의 평균 − 평균의 제곱"</b>: $V(X)=E(X^2)-\{E(X)\}^2$. 계산은 거의 항상 이 식으로 한다. 거꾸로 $E(X^2)=V(X)+\{E(X)\}^2$ (B8).</li>
+<li>$V(aX+b)$에서 <b>$b$는 사라지고 $a$는 제곱</b>된다. $V(-X+3)=V(X)$ (음수 부호도 제곱되어 사라짐).</li>
+<li>표준편차는 $|a|$배: $\sigma(-2X)=2\sigma(X)$. 음수가 나오면 틀린 것.</li>
+<li>$E(X^2)\ne\{E(X)\}^2$, $E(X^2)$은 표에서 $\sum x_i^2p_i$로 따로 구한다.</li>
+<li>$Y=aX+b$에서 $E(Y)$, $E(Y^2)$을 주고 $X$에 대해 물으면 $X=\dfrac{Y-b}{a}$로 뒤집어 같은 성질을 쓴다 (A7, A10).</li>
+<li>평균·분산을 주고 $a,b$를 구할 때는 $V(Y)=a^2V(X)$로 $a$부터(부호 조건 확인), 그 다음 $E(Y)=aE(X)+b$로 $b$ (B9, B13).</li>
+</ul></div>
+
+<details class="ex"><summary><span class="tag">예제 4-11</span> 주사위 한 개를 3회 던져서 4의 눈이 나오는 횟수를 $X$라 할 때, $X$의 평균을 구하라.</summary>
+<div class="sol">
+<p>Hint: 독립시행 — $n$번 중 $r$번 나올 확률 ${}_nC_r\,p^rq^{n-r}\ (p+q=1)$. 여기서 $p=\dfrac16$, $q=\dfrac56$, $X=0,1,2,3$.</p>
+$$P(X=0)={}_3C_0\left(\tfrac16\right)^0\left(\tfrac56\right)^3=\tfrac{125}{216},\quad P(X=1)={}_3C_1\left(\tfrac16\right)^1\left(\tfrac56\right)^2=\tfrac{75}{216}$$
+$$P(X=2)={}_3C_2\left(\tfrac16\right)^2\left(\tfrac56\right)^1=\tfrac{15}{216},\quad P(X=3)={}_3C_3\left(\tfrac16\right)^3\left(\tfrac56\right)^0=\tfrac{1}{216}$$
+<table>
+<tr><th>$X$</th><td>0</td><td>1</td><td>2</td><td>3</td><td>합계</td></tr>
+<tr><th>$P(X=x)$</th><td>$\frac{125}{216}$</td><td>$\frac{75}{216}$</td><td>$\frac{15}{216}$</td><td>$\frac{1}{216}$</td><td>1</td></tr>
+</table>
+$$E(X)=0\times\tfrac{125}{216}+1\times\tfrac{75}{216}+2\times\tfrac{15}{216}+3\times\tfrac{1}{216}=\frac{75+30+3}{216}=\frac{108}{216}=\frac12$$
+<p>(다음 주 이항분포 공식 $E(X)=np=3\times\dfrac16=\dfrac12$와 같다.)</p>
+<p class="ans">답: $E(X)=\dfrac12$</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-12</span> 1~6까지의 제비를 뽑아 나오는 숫자의 3배를 상금으로 받는 게임에서 상금을 확률변수 $X$라 할 때, 평균과 분산을 구하라.</summary>
+<div class="sol">
+<p><span class="fix">※ 책 수정: 문제 원문 "1~6가지 제비"는 "1~6까지"의 오타.</span></p>
+<table>
+<tr><th>제비</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th>상금 $X$</th><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td></tr>
+<tr><th>$P(X=x)$</th><td>$\frac16$</td><td>$\frac16$</td><td>$\frac16$</td><td>$\frac16$</td><td>$\frac16$</td><td>$\frac16$</td></tr>
+</table>
+$$E(X)=\frac{3+6+9+12+15+18}{6}=\frac{63}{6}=10.5$$
+$$V(X)=\frac{3^2+6^2+9^2+12^2+15^2+18^2}{6}-\left(\frac{63}{6}\right)^2=\frac{819}{6}-110.25=136.5-110.25=26.25$$
+<p>다른 풀이: 제비 숫자 $Z$(1~6)는 $E(Z)=\dfrac72$, $V(Z)=\dfrac{91}{6}-\dfrac{49}{4}=\dfrac{35}{12}$이고 $X=3Z$이므로 $E(X)=3\times\dfrac72=10.5$, $V(X)=9\times\dfrac{35}{12}=26.25$.</p>
+<p class="ans">답: 평균 10.5, 분산 26.25</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-13</span> 확률변수 $X$에 대하여 $E(X)=200$, $V(X)=16$일 때, 다음 값을 구하라. $$E(-X+3),\quad V(-X+3),\quad \sigma(-X+3)$$</summary>
+<div class="sol">
+<p>정리 4-4에서 $E(aX+b)=aE(X)+b$, $V(aX+b)=a^2V(X)$, $\sigma(aX+b)=|a|\sigma(X)$이고 $\sigma(X)=\sqrt{16}=4$.</p>
+$$E(-X+3)=-E(X)+3=-200+3=-197$$
+$$V(-X+3)=(-1)^2V(X)=16$$
+$$\sigma(-X+3)=|-1|\,\sigma(X)=4$$
+<p class="ans">답: $E(-X+3)=-197$, $V(-X+3)=16$, $\sigma(-X+3)=4$</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-14</span> 주사위 한 개를 3번 던지는 시행에서 6의 약수가 나오는 횟수를 확률변수라 할 때, 기댓값을 구하라.</summary>
+<div class="sol">
+<p>6의 약수는 1, 2, 3, 6이므로 한 번에 6의 약수가 나올 확률은 $\dfrac46=\dfrac23$.</p>
+<table>
+<tr><th>$X$</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th>$P(X=x)$</th><td>${}_3C_0\left(\frac23\right)^0\left(\frac13\right)^3=\frac{1}{27}$</td><td>${}_3C_1\left(\frac23\right)^1\left(\frac13\right)^2=\frac{6}{27}$</td><td>${}_3C_2\left(\frac23\right)^2\left(\frac13\right)^1=\frac{12}{27}$</td><td>${}_3C_3\left(\frac23\right)^3\left(\frac13\right)^0=\frac{8}{27}$</td></tr>
+</table>
+$$E(X)=0\times\tfrac1{27}+1\times\tfrac6{27}+2\times\tfrac{12}{27}+3\times\tfrac8{27}=\frac{6+24+24}{27}=\frac{54}{27}=2$$
+<p>(검산: $np=3\times\dfrac23=2$)</p>
+<p class="ans">답: $E(X)=2$</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-15</span> 빨간 사탕 5개, 노란 사탕 3개가 들어있는 봉투에서 동시에 사탕 4개를 꺼냈다. 꺼낸 사탕 중 빨간 사탕의 수를 확률변수 $X$라 할 때 평균과 표준편차를 구하라.</summary>
+<div class="sol">
+<p>노란 사탕은 3개뿐이므로 4개를 꺼내면 빨간 사탕은 최소 1개 → $X=1,2,3,4$. 전체 경우의 수 ${}_8C_4=70$.</p>
+<table>
+<tr><th>$X$</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><th>$P(X=x)$</th><td>$\frac{{}_5C_1\times{}_3C_3}{{}_8C_4}=\frac{5}{70}=\frac1{14}$</td><td>$\frac{{}_5C_2\times{}_3C_2}{{}_8C_4}=\frac{30}{70}=\frac{6}{14}$</td><td>$\frac{{}_5C_3\times{}_3C_1}{{}_8C_4}=\frac{30}{70}=\frac6{14}$</td><td>$\frac{{}_5C_4}{{}_8C_4}=\frac{5}{70}=\frac1{14}$</td></tr>
+</table>
+$$E(X)=1\times\tfrac1{14}+2\times\tfrac6{14}+3\times\tfrac6{14}+4\times\tfrac1{14}=\frac{35}{14}=\frac52$$
+$$V(X)=\left(1^2\times\tfrac1{14}+2^2\times\tfrac6{14}+3^2\times\tfrac6{14}+4^2\times\tfrac1{14}\right)-\left(\tfrac52\right)^2=\frac{95}{14}-\frac{25}{4}=\frac{190-175}{28}=\frac{15}{28}$$
+$$\sigma(X)=\sqrt{\frac{15}{28}}=\frac{\sqrt{105}}{14}\ (\approx0.73)$$
+<p class="ans">답: $E(X)=\dfrac52$, $\sigma(X)=\sqrt{\dfrac{15}{28}}=\dfrac{\sqrt{105}}{14}$</p></div></details>
+
+<h3 id="w10-drill">연습문제</h3>
+
+<p><b>Section 4.2 연습문제</b></p>
+
+<details class="ex drill"><summary><span class="tag">A1</span> 원점 O를 출발하여 수직선 위를 움직이는 점 P가 있다. 점 P는 동전을 던져 앞면이 나오면 $+1$, 뒷면이 나오면 $-1$만큼 이동한다. 동전을 두 번 던질 때, 점 P의 좌표를 확률변수 $X$로 하는 확률분포에서 $P(X&lt;2)$의 값을 구하라.</summary>
+<div class="sol">
+<p>두 번 던진 결과: HH → $+1+1=2$, HT → $+1-1=0$, TH → $-1+1=0$, TT → $-1-1=-2$.</p>
+<table>
+<tr><th>$X$</th><td>$-2$</td><td>0</td><td>2</td><td>합계</td></tr>
+<tr><th>$P(X=x)$</th><td>$\frac14$</td><td>$\frac24$</td><td>$\frac14$</td><td>1</td></tr>
+</table>
+$$P(X<2)=P(X=-2)+P(X=0)=\frac14+\frac24=\frac34\quad(\text{또는 }1-P(X=2)=1-\tfrac14)$$
+<p class="ans">답: $\dfrac34$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A2</span> 동전 한 개를 3회 던질 때, 앞면이 나오는 횟수를 확률변수 $X$라 하자. 이때 평균 $E(X)$를 구하라.</summary>
+<div class="sol">
+<table>
+<tr><th>앞면의 수</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th>경우</th><td>TTT</td><td>HTT, THT, TTH</td><td>THH, HTH, HHT</td><td>HHH</td></tr>
+<tr><th>확률</th><td>$\frac18$</td><td>$\frac38$</td><td>$\frac38$</td><td>$\frac18$</td></tr>
+</table>
+$$E(X)=0\times\tfrac18+1\times\tfrac38+2\times\tfrac38+3\times\tfrac18=\frac{12}{8}=\frac32$$
+<p class="ans">답: $\dfrac32$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A3</span> 주사위 한 개를 던져서 나온 숫자의 제곱을 확률변수 $X$라 할 때, $X$의 기댓값을 구하라.</summary>
+<div class="sol">
+<p>Hint: $\displaystyle\sum_{k=1}^{n}k^2=\frac{n(n+1)(2n+1)}{6}$. $X$는 $1^2,2^2,\cdots,6^2$을 각각 확률 $\dfrac16$로 가진다.</p>
+$$E(X)=\frac16(1^2+2^2+\cdots+6^2)=\frac16\sum_{k=1}^{6}k^2=\frac16\times\frac{6\times7\times13}{6}=\frac{91}{6}$$
+<p class="ans">답: $\dfrac{91}{6}$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A4</span> 확률변수 $X$의 확률분포가 다음과 같이 주어졌다. 이때 $X$의 분산이 4가 되도록 하는 양수 $a$의 값을 구하라. (단, $a,b,c$는 상수) $$\begin{array}{c|ccc}X&6a+b&2a+b&a+b\\\hline P(X=x)&3c&5c&2c\end{array}$$</summary>
+<div class="sol">
+<p><span class="fix">※ 책 수정: 문제 원문 "확률 $X$의 확률분포"는 "확률변수 $X$"의 오타.</span></p>
+<p>$3c+5c+2c=1$이므로 $c=\dfrac1{10}$.</p>
+$$E(X)=\tfrac{3}{10}(6a+b)+\tfrac{5}{10}(2a+b)+\tfrac{2}{10}(a+b)=\frac{30a+10b}{10}=3a+b$$
+<p>분산은 $b$와 상관없다($X$ 전체를 $b$만큼 옮긴 것이므로). $b=0$으로 놓고 계산하면 값은 $6a,2a,a$이고</p>
+$$V(X)=\tfrac{3}{10}(6a)^2+\tfrac{5}{10}(2a)^2+\tfrac{2}{10}a^2-(3a)^2=(10.8+2+0.2-9)a^2=4a^2$$
+$$4a^2=4\ \Rightarrow\ a=\pm1,\quad a>0\text{이므로 } a=1$$
+<p class="ans">답: $a=1$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A5</span> 다음과 같은 확률분포를 가지는 확률변수 $X$가 있다. $X$의 평균 $E(X)=2$, $X$의 분산 $V(X)=\dfrac12$일 때, $P(X=3)$의 값을 구하라. $$\begin{array}{c|ccc|c}X&1&2&3&\text{합계}\\\hline P(X=x)&a&b&c&1\end{array}$$</summary>
+<div class="sol">
+$$a+b+c=1,\qquad a+2b+3c=2,\qquad a+4b+9c-2^2=\frac12\ \Rightarrow\ a+4b+9c=\frac92$$
+<p>둘째 − 첫째: $b+2c=1$. 셋째 − 둘째: $2b+6c=\dfrac52$, 즉 $b+3c=\dfrac54$.</p>
+<p>빼면 $c=\dfrac14$, $b=\dfrac12$, $a=\dfrac14$.</p>
+<p class="ans">답: $P(X=3)=c=\dfrac14$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A6</span> 확률변수 $X$에 대하여 $E(X)=6$, $V(X)=4$일 때, 확률변수 $2X+5$의 평균과 분산의 합을 구하라. ① 31 ② 32 ③ 33 ④ 34 ⑤ 35</summary>
+<div class="sol">
+$$E(2X+5)=2E(X)+5=12+5=17,\qquad V(2X+5)=2^2V(X)=16$$
+<p>합: $17+16=33$</p>
+<p class="ans">답: ③ 33</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A7</span> 확률변수 $X$의 확률분포에서 $Y=\dfrac15X-10$이라 할 때, $E(Y)=-2$, $E(Y^2)=5$이다. 이때 $E(X)+V(X)$의 값을 구하라.</summary>
+<div class="sol">
+<p>Hint: (1) $E(aX+b)=aE(X)+b$ (2) $V(X)=E(X^2)-\{E(X)\}^2$ (3) $V(aX+b)=a^2V(X)$</p>
+<p>$Y=\dfrac15X-10$ → $X=5Y+50$.</p>
+$$E(X)=5E(Y)+50=5\times(-2)+50=40$$
+$$V(Y)=E(Y^2)-\{E(Y)\}^2=5-(-2)^2=1,\qquad V(X)=5^2V(Y)=25$$
+<p>$E(X)+V(X)=40+25=65$</p>
+<p class="ans">답: 65</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A8</span> 500원짜리 동전 한 개와 100원짜리 동전 한 개를 동시에 던져서 앞면이 나온 동전의 금액의 합을 $X$원이라 할 때, $X$의 기댓값을 구하라.</summary>
+<div class="sol">
+<table>
+<tr><th>500원</th><td>H</td><td>H</td><td>T</td><td>T</td></tr>
+<tr><th>100원</th><td>H</td><td>T</td><td>H</td><td>T</td></tr>
+<tr><th>$X$</th><td>600</td><td>500</td><td>100</td><td>0</td></tr>
+</table>
+<p>각 경우의 확률은 $\dfrac14$.</p>
+$$E(X)=\frac{0+100+500+600}{4}=\frac{1200}{4}=300$$
+<p>(빠른 길: 500원의 기댓값 $250$ + 100원의 기댓값 $50$ = 300)</p>
+<p class="ans">답: 300원</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A9</span> 확률변수 $X$의 확률분포가 $$P(X=x)=\frac{k}{\sqrt{x+1}+\sqrt{x}}\quad(x=1,2,\cdots,99)$$ 일 때, $P(4&lt;X\le99)$를 구하라. (단, $k$는 상수)</summary>
+<div class="sol">
+<p>분모를 유리화하면 $\dfrac{k}{\sqrt{x+1}+\sqrt x}=k(\sqrt{x+1}-\sqrt x)$. <span class="fix">※ 책 수정: 풀이 첫 줄이 "$k(\sqrt{x-1}-\sqrt x)$"로 인쇄됨. $\sqrt{x+1}$이 맞다(다음 줄 전개는 맞음).</span></p>
+$$\sum_{x=1}^{99}k(\sqrt{x+1}-\sqrt x)=k\{(\sqrt2-\sqrt1)+(\sqrt3-\sqrt2)+\cdots+(\sqrt{100}-\sqrt{99})\}=k(10-1)=9k=1$$
+<p>$\therefore k=\dfrac19$. 여사건으로</p>
+$$P(4&lt;X\le99)=1-\{P(X=1)+\cdots+P(X=4)\}=1-\frac19(\sqrt5-1)=\frac{10-\sqrt5}{9}$$
+<p class="ans">답: $\dfrac{10-\sqrt5}{9}$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A10</span> 확률변수 $X$에 대하여 $Y=\dfrac1{10}X-15$라고 한다. $E(Y^2)=\dfrac7{10}$, $E(Y)=\dfrac12$일 때, $E(X)$, $V(Y)$를 구하라.</summary>
+<div class="sol">
+$$V(Y)=E(Y^2)-\{E(Y)\}^2=\frac7{10}-\frac14=\frac{14-5}{20}=\frac9{20}$$
+$$E(Y)=\frac1{10}E(X)-15=\frac12\ \Rightarrow\ E(X)=10\times\frac{31}{2}=155$$
+<p>(참고: $V(X)=10^2V(Y)=45$)</p>
+<p class="ans">답: $E(X)=155$, $V(Y)=\dfrac9{20}$</p></div></details>
+
+<p><b>Chapter 04 연습문제 (B) — 4.2</b></p>
+
+<details class="ex drill"><summary><span class="tag">B7</span> 크기가 다른 동전 4개를 던져 앞면이 나오는 개수를 $X$라 할 때, 확률변수 $3X+5$의 평균을 구하라. ① 8 ② 9 ③ 10 ④ 11 ⑤ 12</summary>
+<div class="sol">
+$$P(X=x)={}_4C_x\left(\tfrac12\right)^4:\quad \tfrac1{16},\ \tfrac4{16},\ \tfrac6{16},\ \tfrac4{16},\ \tfrac1{16}\quad(x=0,1,2,3,4)$$
+$$E(X)=\frac{0\times1+1\times4+2\times6+3\times4+4\times1}{16}=\frac{32}{16}=2$$
+$$E(3X+5)=3E(X)+5=3\times2+5=11$$
+<p class="ans">답: ④ 11</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B8</span> 확률변수 $X$의 평균이 8, 표준편차가 4일 때, 확률변수 $Y=5X^2-8X$의 평균을 구하라. ① 302 ② 318 ③ 336 ④ 347 ⑤ 363</summary>
+<div class="sol">
+<p>평균은 합과 상수배를 그대로 통과한다: $E(Y)=E(5X^2-8X)=5E(X^2)-8E(X)$.</p>
+<p>$V(X)=4^2=16$이고 $V(X)=E(X^2)-\{E(X)\}^2$이므로 $E(X^2)=16+64=80$.</p>
+$$E(Y)=5\times80-8\times8=400-64=336$$
+<p class="ans">답: ③ 336</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B9</span> 확률변수 $X$에 대하여 $E(X)=10$, $E(X^2)=109$이다. 확률변수 $Y=aX+b$의 평균과 분산을 각각 $E(Y)=21$, $V(Y)=81$이 되도록 상수 $a,b$를 구해서 $a+b$의 값을 구하라. (단, $a&gt;0$) ① −6 ② −3 ③ 0 ④ 3 ⑤ 6</summary>
+<div class="sol">
+<p>$V(X)=109-10^2=9$.</p>
+<p>$V(Y)=a^2V(X)$ → $81=9a^2$ → $a=\pm3$, $a&gt;0$이므로 $a=3$.</p>
+<p>$E(Y)=aE(X)+b$ → $21=30+b$ → $b=-9$.</p>
+<p>$a+b=3-9=-6$</p>
+<p class="ans">답: ① −6</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B10</span> 주사위 한 개를 던져서 나오는 눈의 수를 확률변수 $X$라 할 때, 확률변수 $4X-a^2$에 대하여 $E(4X-a^2)$의 최댓값을 구하라. $$\begin{array}{c|cccccc|c}X&1&2&3&4&5&6&\text{합계}\\\hline P(X=x)&\frac16&\frac16&\frac16&\frac16&\frac16&\frac16&1\end{array}$$ ① 14 ② 7 ③ $\frac72$ ④ −7 ⑤ −14</summary>
+<div class="sol">
+$$E(X)=\frac{1+2+\cdots+6}{6}=\frac72$$
+$$E(4X-a^2)=4E(X)-a^2=14-a^2$$
+<p>$a^2\ge0$이므로 $a=0$일 때 최댓값 14.</p>
+<p class="ans">답: ① 14</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B11</span> 어느 병원의 암환자 10,000명의 암 치료율이 85%이고, 완치하는 환자의 수를 $X$라 할 때 $X$의 표준편차를 구하라. ① $9\sqrt{51}$ ② $8\sqrt{51}$ ③ $7\sqrt{51}$ ④ $6\sqrt{51}$ ⑤ $5\sqrt{51}$</summary>
+<div class="sol">
+<p>각 환자가 독립적으로 확률 0.85로 완치된다고 보면 $X$는 이항분포 $B(10000,\ 0.85)$를 따른다(다음 주 4.3에서 배우는 공식 $V(X)=npq$를 미리 쓴다).</p>
+$$E(X)=np=10000\times0.85=8500$$
+$$V(X)=npq=10000\times0.85\times0.15=1275$$
+$$\sigma(X)=\sqrt{1275}=\sqrt{25\times51}=5\sqrt{51}$$
+<p class="ans">답: ⑤ $5\sqrt{51}$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B12</span> 확률변수 $X$가 1과 2의 두 값만을 취한다고 한다. 평균이 $\dfrac53$일 때, 분산을 구하라. ① $\frac23$ ② $\frac29$ ③ $\frac13$ ④ $\frac49$ ⑤ $\frac59$</summary>
+<div class="sol">
+<p>$P(X=1)=a$, $P(X=2)=b$라 하면 $a+b=1$, $a+2b=\dfrac53$ → $b=\dfrac23$, $a=\dfrac13$.</p>
+$$V(X)=\left(1^2\times\tfrac13+2^2\times\tfrac23\right)-\left(\tfrac53\right)^2=3-\frac{25}9=\frac29$$
+<p class="ans">답: ② $\dfrac29$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B13</span> 확률변수 $X$에 대하여 $E(X)=72$, $E(X^2)=5284$다. 확률변수 $Y=aX+b$의 평균과 분산이 각각 $E(Y)=50$, $V(Y)=1$이 되도록 상수 $ab$의 값을 구하라. (단, $a&gt;0$) ① $\frac{103}{25}$ ② $\frac{104}{25}$ ③ $\frac{21}{5}$ ④ $\frac{106}{25}$ ⑤ $\frac{107}{25}$</summary>
+<div class="sol">
+<p>$V(X)=5284-72^2=5284-5184=100$.</p>
+<p>$V(Y)=a^2V(X)$ → $100a^2=1$ → $a=\dfrac1{10}$ ($a&gt;0$).</p>
+<p>$E(Y)=72a+b=50$ → $b=50-7.2=42.8=\dfrac{214}{5}$.</p>
+$$ab=\frac1{10}\times\frac{214}5=\frac{214}{50}=\frac{107}{25}$$
+<p class="ans">답: ⑤ $\dfrac{107}{25}$</p></div></details>
+
+<div class="box sum"><div class="lbl">10주차 한눈에 보기</div>
+<table>
+<tr><th>개념</th><th>공식</th><th>언제</th></tr>
+<tr><td>확률변수</td><td>표본공간의 원소 → 실수</td><td>"~의 개수/횟수/금액을 $X$라 할 때"</td></tr>
+<tr><td>확률분포의 성질</td><td>$0\le p_i\le1$, $\sum p_i=1$</td><td>표 속 미지수 구하기 (예제 4-8~4-10, A9)</td></tr>
+<tr><td>평균(기댓값)</td><td>$E(X)=\sum x_ip_i$</td><td>값 × 확률을 모두 더함</td></tr>
+<tr><td>분산</td><td>$V(X)=\sum(x_i-m)^2p_i=E(X^2)-\{E(X)\}^2$</td><td>제곱의 평균 − 평균의 제곱</td></tr>
+<tr><td>표준편차</td><td>$\sigma(X)=\sqrt{V(X)}$</td><td>단위를 원래대로</td></tr>
+<tr><td>선형변환</td><td>$E(aX+b)=aE(X)+b$, $V(aX+b)=a^2V(X)$, $\sigma(aX+b)=|a|\sigma(X)$</td><td>$Y=aX+b$ 꼴 (A6, A7, A10, B7, B9, B13)</td></tr>
+<tr><td>역으로 쓰기</td><td>$E(X^2)=V(X)+\{E(X)\}^2$</td><td>$E(X^2)$이 필요할 때 (B8)</td></tr>
+</table></div>
+</section>

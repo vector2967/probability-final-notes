@@ -1,0 +1,206 @@
+<section class="week" id="w7">
+<h2>7주차 · 3.4 독립시행의 확률</h2>
+
+<p><b>3.4 독립시행의 확률</b>: 같은 시행을 같은 조건에서 $n$번 되풀이할 때, 사건 $A$가 딱 $r$번 일어날 확률. "어느 회차에 일어나는지 고르는 수(${}_nC_r$)" × "한 가지 경우의 확률($p^rq^{n-r}$)"로 구한다.</p>
+
+<h3 id="w7-indep">3.4 독립시행</h3>
+<div class="box def"><div class="lbl">독립시행</div>
+주사위나 동전을 여러 번 던질 때처럼 매회 같은 조건에서 시행을 반복하고, 각 시행의 결과가 다른 시행의 결과에 아무 영향을 주지 않을 때, 즉 <b>매번 일어나는 사건이 모두 서로 독립</b>일 때 이를 <b>독립시행</b>이라 한다.
+</div>
+
+<p>(강의 Q) 주사위 한 개를 3번 던질 때 6의 눈이 한 번만 나올 확률. 6이 나오면 O, 6 외의 눈이면 X로 쓰면 6이 한 번만 나오는 경우는 세 가지다.</p>
+<table>
+<tr><th>1회</th><th>2회</th><th>3회</th><th>확률</th></tr>
+<tr><td>O</td><td>X</td><td>X</td><td>$\frac16\times\frac56\times\frac56=\left(\frac16\right)^1\left(\frac56\right)^2$</td></tr>
+<tr><td>X</td><td>O</td><td>X</td><td>$\frac56\times\frac16\times\frac56=\left(\frac16\right)^1\left(\frac56\right)^2$</td></tr>
+<tr><td>X</td><td>X</td><td>O</td><td>$\frac56\times\frac56\times\frac16=\left(\frac16\right)^1\left(\frac56\right)^2$</td></tr>
+</table>
+<p>각 경우는 O의 자리를 3회 중 1곳 고르는 것이므로 ${}_3C_1=3$가지이고, 세 경우는 서로 배반이며 확률이 모두 같다. 따라서</p>
+$${}_3C_1\left(\frac16\right)^1\left(\frac56\right)^2=3\times\frac16\times\frac{25}{36}=\frac{25}{72}$$
+
+<div class="box def"><div class="lbl">정리 3-8 · 독립시행의 정리</div>
+1회의 시행에서 사건 $A$가 일어날 확률을 $p$, 사건 $A$가 일어나지 않을 확률을 $q$라 하자. 이 시행을 독립적으로 $n$회 반복할 때, 사건 $A$가 $r$회 일어날 확률을 $P_r$라 하면
+$$P_r={}_nC_r\,p^r q^{n-r}\quad(\text{단, } p+q=1,\ r=0,1,2,\cdots,n)$$
+</div>
+
+<p>[표 3-2] 주사위를 3번 던져 1의 눈이 2번 나오는 경우</p>
+<table>
+<tr><th>1회</th><th>2회</th><th>3회</th></tr>
+<tr><td>O</td><td>O</td><td>X</td></tr>
+<tr><td>O</td><td>X</td><td>O</td></tr>
+<tr><td>X</td><td>O</td><td>O</td></tr>
+</table>
+<p>1의 눈이 나올 확률 $\frac16$, 안 나올 확률 $\frac56$이므로 어느 경우든 확률은 $\left(\frac16\right)^2\left(\frac56\right)$이고, 경우가 ${}_3C_2=3$가지이므로</p>
+$${}_3C_2\left(\frac16\right)^2\left(\frac56\right)=\frac{5}{72}$$
+<p><span class="fix">※ 책 수정: 본문(p.212)에 $\left(\frac65\right)$로 적힌 것은 오타. 안 나올 확률이므로 $\left(\frac56\right)$이다.</span></p>
+
+<figure class="fig"><svg width="420" height="236" viewBox="0 0 420 236" role="img" aria-label="주사위 3번 던질 때 6의 눈이 나오는 횟수 r별 확률 막대그래프. r=0이 125/216, r=1이 75/216, r=2가 15/216, r=3이 1/216"><line class="ln" x1="40" y1="190" x2="400" y2="190"/><rect class="ln" x="70" y="45.3" width="50" height="144.7"/><rect class="ln hl" x="150" y="103.2" width="50" height="86.8"/><rect class="ln" x="230" y="172.6" width="50" height="17.4"/><rect class="ln" x="310" y="188.8" width="50" height="1.2"/><text x="95" y="38" text-anchor="middle" class="sm">125/216</text><text x="175" y="96" text-anchor="middle" class="acc sm">75/216</text><text x="255" y="165" text-anchor="middle" class="sm">15/216</text><text x="335" y="181" text-anchor="middle" class="sm">1/216</text><text x="95" y="208" text-anchor="middle">r=0</text><text x="175" y="208" text-anchor="middle">r=1</text><text x="255" y="208" text-anchor="middle">r=2</text><text x="335" y="208" text-anchor="middle">r=3</text><text x="210" y="230" text-anchor="middle" class="mu sm">Pᵣ = ₃Cᵣ (1/6)ʳ (5/6)³⁻ʳ, 모두 더하면 (5/6 + 1/6)³ = 1</text></svg>
+<figcaption>주사위 3번에서 6의 눈이 $r$번 나올 확률. 강조한 막대가 강의 Q의 답 $P_1=\frac{75}{216}=\frac{25}{72}$, 오른쪽에서 두 번째가 1의 눈 2번($\frac{15}{216}=\frac5{72}$)과 같은 값이다. 네 값의 합은 이항정리로 $(q+p)^3=1$.</figcaption></figure>
+
+<div class="box tip"><div class="lbl">핵심</div>
+<ul>
+<li>풀이 순서: ① 한 번의 시행에서 "성공"을 정하고 $p$ 구하기 ② $q=1-p$ ③ 반복 횟수 $n$, 성공 횟수 $r$ 확인 ④ ${}_nC_rp^rq^{n-r}$.</li>
+<li>${}_nC_r$은 "성공이 몇 번째 회차에 나오느냐"를 고르는 수다. 이걸 빠뜨리고 $p^rq^{n-r}$만 쓰는 실수가 가장 흔하다.</li>
+<li>"적어도 1번" → 여사건 $1-P_0=1-q^n$.</li>
+<li>"$k$회 이상" → $P_k+P_{k+1}+\cdots+P_n$ (각 경우는 배반이라 더한다).</li>
+<li>한 번의 시행이 "동전 2개 던지기"처럼 묶음이면 그 묶음 한 번의 $p$를 먼저 구한다(예제 3-37).</li>
+<li>$\sum_{r=0}^{n}P_r=(q+p)^n=1$: 이항정리 $(a+b)^n$의 각 항이 그대로 확률이 된다.</li>
+</ul></div>
+
+<details class="ex"><summary><span class="tag">예제 3-36</span> 주사위 한 개를 3번 던질 때, 3의 눈이 2번 나올 확률을 구하라.</summary>
+<div class="sol">
+<p>3의 눈이 나올 확률 $p=\frac16$, $p+q=1$이므로 $q=\frac56$. $n=3$, $r=2$.</p>
+<table>
+<tr><th>첫번째</th><th>두번째</th><th>세번째</th><th>확률</th></tr>
+<tr><td>O</td><td>O</td><td>X</td><td>$\frac16\cdot\frac16\cdot\frac56$</td></tr>
+<tr><td>O</td><td>X</td><td>O</td><td>$\frac16\cdot\frac56\cdot\frac16$</td></tr>
+<tr><td>X</td><td>O</td><td>O</td><td>$\frac56\cdot\frac16\cdot\frac16$</td></tr>
+</table>
+$${}_3C_2\left(\frac16\right)^2\left(\frac56\right)^{3-2}=3\times\frac1{36}\times\frac56=\frac{15}{216}=\frac{5}{72}$$
+<p class="ans">답: $\frac{5}{72}$</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 3-37</span> 동전 2개를 던지는 시행을 10번 반복했을 때, 두 동전이 모두 앞면이 나온 경우가 3번일 확률을 구하라.</summary>
+<div class="sol">
+<p>한 번의 시행 = 동전 2개 던지기. 모두 앞면일 확률 $p=\frac12\times\frac12=\frac14$, $q=\frac34$. $n=10$, $r=3$.</p>
+$${}_{10}C_3\left(\frac14\right)^3\left(\frac34\right)^7=\frac{10\times9\times8}{3\times2\times1}\times\left(\frac14\right)^3\left(\frac34\right)^7=120\left(\frac14\right)^3\left(\frac34\right)^7$$
+<p>(계산하면 $\frac{32805}{131072}\approx0.2503$)</p>
+<p class="ans">답: $120\left(\frac14\right)^3\left(\frac34\right)^7$</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 3-38</span> 주사위를 10번 던져서 3의 배수가 5번 나올 확률을 구하라.</summary>
+<div class="sol">
+<p>3의 배수는 3, 6이므로 $p=\frac26=\frac13$, $q=\frac23$. $n=10$, $r=5$.</p>
+$${}_{10}C_5\left(\frac13\right)^5\left(\frac23\right)^5$$
+<p>(${}_{10}C_5=252$이므로 $\frac{896}{6561}\approx0.1366$)</p>
+<p class="ans">답: ${}_{10}C_5\left(\frac13\right)^5\left(\frac23\right)^5$</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 3-39</span> 두 사람이 가위바위보를 3번 하여 이긴 횟수가 많은 사람을 승자로 하는 게임에서 무승부가 될 확률을 구하라. 단, 가위바위보를 할 때 이길 확률, 질 확률, 비길 확률은 각각 $\frac13$이다.</summary>
+<div class="sol">
+<p>무승부 = 두 사람의 이긴 횟수가 같다. 3회에서 가능한 경우는 두 가지다.</p>
+<p>① 세 번 모두 비김: ${}_3C_3\left(\frac13\right)^3=\frac1{27}$</p>
+<p>② 각자 한 번씩 이기고 한 번 비김: A가 이길 회차 ${}_3C_1$, 나머지 2회 중 B가 이길 회차 ${}_2C_1$ →</p>
+$${}_3C_1\times{}_2C_1\times\left(\frac13\right)\left(\frac13\right)\left(\frac13\right)=\frac{6}{27}$$
+<p>①, ②는 배반이므로 $\frac1{27}+\frac6{27}=\frac7{27}$</p>
+<p class="ans">답: $\frac{7}{27}$</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 3-40</span> 동전 한 개를 4번 던질 때, 앞면이 적어도 1번 나올 확률을 구하라.</summary>
+<div class="sol">
+<p>앞면·뒷면 확률은 각각 $\frac12$이고 각 시행은 독립이다. "적어도 1번 앞면"의 여사건은 "4번 모두 뒷면"($r=0$).</p>
+$$1-{}_4C_0\left(\frac12\right)^0\left(\frac12\right)^{4-0}=1-\frac1{16}=\frac{15}{16}$$
+<p class="ans">답: $\frac{15}{16}$</p></div></details>
+
+<p><b>Section 3.4 연습문제</b></p>
+
+<details class="ex drill"><summary><span class="tag">A1</span> 탁구선수 갑과 을이 시합을 할 때, 갑이 을에게 이길 확률은 $\frac35$이다. 갑과 을이 3번 시합을 할 때, 갑의 성적이 2승 1패가 될 확률을 구하라. ① $\frac{27}{125}$ ② $\frac{6}{25}$ ③ $\frac{41}{125}$ ④ $\frac{51}{125}$ ⑤ $\frac{54}{125}$</summary>
+<div class="sol">
+<p>매회 시합은 독립시행. 이길 확률 $p=\frac35$, 질 확률 $q=\frac25$. $n=3$, $r=2$.</p>
+$${}_3C_2\left(\frac35\right)^2\left(\frac25\right)=3\times\frac{9}{25}\times\frac25=\frac{54}{125}$$
+<p class="ans">답: ⑤ $\frac{54}{125}$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A2</span> 윷놀이를 할 때, 윷이 나올 확률이 $\frac1{81}$이라면 개가 나올 확률이 얼마인지 구하라. ① $\frac14$ ② $\frac34$ ③ $\frac4{27}$ ④ $\frac8{27}$ ⑤ $\frac1{81}$</summary>
+<div class="sol">
+<p>윷짝 4개를 던지는 것 = 독립시행 4회. 윷짝 하나에서 배(평면)가 나올 확률을 $p$라 하자.</p>
+<p>윷 = 4개 모두 배: ${}_4C_4\,p^4(1-p)^0=\frac1{81}$ → $p^4=\left(\frac13\right)^4$ → $p=\frac13$</p>
+<p>개 = 배 2개, 등 2개:</p>
+$${}_4C_2\left(\frac13\right)^2\left(\frac23\right)^2=6\times\frac19\times\frac49=\frac{24}{81}=\frac8{27}$$
+<p class="ans">답: ④ $\frac8{27}$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A3</span> 대학생 100명이 정답률이 30%인 문제를 풀 때, 이 문제를 맞힌 사람이 20명일 확률을 구하라.</summary>
+<div class="sol">
+<p>문제를 맞히는 사건을 $A$라 하면 $P(A)=0.3$, $P(A^c)=0.7$. $n=100$, $r=20$.</p>
+$${}_{100}C_{20}\left(\frac3{10}\right)^{20}\left(\frac7{10}\right)^{80}$$
+<p>(값은 약 $0.0076$)</p>
+<p class="ans">답: ${}_{100}C_{20}\left(\frac3{10}\right)^{20}\left(\frac7{10}\right)^{80}$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A4</span> 농구 게임에서 A군의 자유투 성공률은 $\frac35$이다. 자유투를 4번 던질 때, 1번 이상 성공할 확률을 구하라.</summary>
+<div class="sol">
+<p>1번 이상 성공하는 사건을 $A$라 하면, $A^c$ = 한 번도 성공하지 못함($r=0$).</p>
+$$P(A^c)={}_4C_0\left(\frac35\right)^0\left(\frac25\right)^4=\frac{16}{625}$$
+$$P(A)=1-P(A^c)=1-\frac{16}{625}=\frac{609}{625}$$
+<p class="ans">답: $\frac{609}{625}$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A5</span> 주사위 한 개를 10회 던져서 10회 중에서 2회만 숫자 5가 나올 확률을 구하라.</summary>
+<div class="sol">
+<p>숫자 5가 나올 확률 $p=\frac16$, $q=\frac56$. $n=10$, $r=2$.</p>
+$${}_{10}C_2\left(\frac16\right)^2\left(\frac56\right)^8=\frac{45\times5^8}{6^{10}}=\frac{3^2\times5^{10}}{2^{10}\times3^{10}}=\frac{5^9}{2^{10}\times3^{8}}=\frac{1953125}{6718464}\approx0.2907$$
+<p><span class="fix">※ 책 수정: 책 답 $\frac{25}{6718464}$는 분자가 틀렸다(분모는 맞음). 올바른 값은 $\frac{1953125}{6718464}$ $\left(=\frac{5^9}{6718464}\right)$.</span></p>
+<p class="ans">답: ${}_{10}C_2\left(\frac16\right)^2\left(\frac56\right)^8=\frac{1953125}{6718464}\approx0.29$</p></div></details>
+
+<p><b>Chapter 03 연습문제 (B) — 3.4</b></p>
+
+<details class="ex drill"><summary><span class="tag">B27</span> 비가 온 다음날에 비가 올 확률은 $\frac13$이고, 비가 오지 않은 다음날에 비가 올 확률이 $\frac14$이라고 한다. 월요일에 비가 왔을 때, 같은 주 목요일에 비가 올 확률을 구하라. ① $\frac{57}{216}$ ② $\frac{58}{216}$ ③ $\frac{59}{216}$ ④ $\frac{60}{216}$ ⑤ $\frac{61}{216}$</summary>
+<div class="sol">
+<p>비 옴 ○, 안 옴 ×. 다음날 날씨는 오늘 날씨에만 달려 있다.</p>
+<table>
+<tr><th>오늘</th><th>다음날</th><th>확률</th></tr>
+<tr><td>○</td><td>○</td><td>$\frac13$</td></tr>
+<tr><td>○</td><td>×</td><td>$\frac23$</td></tr>
+<tr><td>×</td><td>○</td><td>$\frac14$</td></tr>
+<tr><td>×</td><td>×</td><td>$\frac34$</td></tr>
+</table>
+<p>월(○) → 화 → 수 → 목(○)이 되는 경우:</p>
+<table>
+<tr><th>월</th><th>화</th><th>수</th><th>목</th><th>확률</th></tr>
+<tr><td>○</td><td>○</td><td>○</td><td>○</td><td>$P(A)=\frac13\cdot\frac13\cdot\frac13=\frac1{27}$</td></tr>
+<tr><td>○</td><td>×</td><td>○</td><td>○</td><td>$P(B)=\frac23\cdot\frac14\cdot\frac13=\frac1{18}$</td></tr>
+<tr><td>○</td><td>○</td><td>×</td><td>○</td><td>$P(C)=\frac13\cdot\frac23\cdot\frac14=\frac1{18}$</td></tr>
+<tr><td>○</td><td>×</td><td>×</td><td>○</td><td>$P(D)=\frac23\cdot\frac34\cdot\frac14=\frac18$</td></tr>
+</table>
+<p>$A,B,C,D$는 배반사건이므로</p>
+$$P(A\cup B\cup C\cup D)=\frac1{27}+\frac1{18}+\frac1{18}+\frac18=\frac{8+12+12+27}{216}=\frac{59}{216}$$
+<p>(참고: 매일의 확률이 전날에 따라 바뀌므로 엄밀히는 독립시행이 아니다. 경우를 나눠 곱하고 더하는 문제.)</p>
+<p class="ans">답: ③ $\frac{59}{216}$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B28</span> 실력이 똑같은 청, 백 두 축구팀이 6전 3승으로 승부를 결정한다. 백팀이 첫 시합에서 이겼을 때, 백팀이 승리할 확률을 구하라. ① $\frac7{16}$ ② $\frac8{16}$ ③ $\frac9{16}$ ④ $\frac{10}{16}$ ⑤ $\frac{11}{16}$</summary>
+<div class="sol">
+<p>백팀은 청팀이 3번 이기기 전에 2번만 더 이기면 된다. 백 승 ○, 패 ×, 매 경기 $\frac12$.</p>
+<table>
+<tr><th>경우</th><th>확률</th></tr>
+<tr><td>○○</td><td>$\left(\frac12\right)^2$</td></tr>
+<tr><td>○×○, ×○○</td><td>$\left(\frac12\right)^3$ 씩 2가지</td></tr>
+<tr><td>○××○, ×○×○, ××○○</td><td>$\left(\frac12\right)^4$ 씩 3가지</td></tr>
+</table>
+<p>각 사건은 배반이므로</p>
+$$\frac14+\frac28+\frac3{16}=\frac{4+4+3}{16}=\frac{11}{16}$$
+<p>(다른 풀이: 남은 경기를 4번 다 한다고 보면 "4번 중 2번 이상 이김"과 같다. $1-{}_4C_0\left(\frac12\right)^4-{}_4C_1\left(\frac12\right)^4=1-\frac5{16}=\frac{11}{16}$)</p>
+<p class="ans">답: ⑤ $\frac{11}{16}$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B29</span> 동전 한 개를 10회 던질 때, 앞면이 8회 이상 나올 확률을 구하라. ① $\frac{54}{2^{10}}$ ② $\frac{55}{2^{10}}$ ③ $\frac{57}{2^{10}}$ ④ $\frac{56}{2^{10}}$ ⑤ $\frac{58}{2^{10}}$</summary>
+<div class="sol">
+$$P(X=8)={}_{10}C_8\left(\frac12\right)^8\left(\frac12\right)^2=45\left(\frac12\right)^{10}$$
+$$P(X=9)={}_{10}C_9\left(\frac12\right)^9\left(\frac12\right)^1=10\left(\frac12\right)^{10}$$
+$$P(X=10)={}_{10}C_{10}\left(\frac12\right)^{10}\left(\frac12\right)^0=1\left(\frac12\right)^{10}$$
+<p>따라서 $(45+10+1)\left(\frac12\right)^{10}=\frac{56}{2^{10}}$</p>
+<figure class="fig"><svg width="430" height="232" viewBox="0 0 430 232" role="img" aria-label="동전 10번 던질 때 앞면 횟수 0에서 10까지 확률 막대그래프, 8 9 10 막대 강조"><line class="ln" x1="25" y1="190" x2="405" y2="190"/><rect class="ln" x="28" y="189.4" width="24" height="0.6"/><rect class="ln" x="62" y="184.1" width="24" height="5.9"/><rect class="ln" x="96" y="163.6" width="24" height="26.4"/><rect class="ln" x="130" y="119.7" width="24" height="70.3"/><rect class="ln" x="164" y="67" width="24" height="123"/><rect class="ln" x="198" y="42.3" width="24" height="147.7"/><rect class="ln" x="232" y="67" width="24" height="123"/><rect class="ln" x="266" y="119.7" width="24" height="70.3"/><rect class="ln hl" x="300" y="163.6" width="24" height="26.4"/><rect class="ln hl" x="334" y="184.1" width="24" height="5.9"/><rect class="ln hl" x="368" y="189.4" width="24" height="0.6"/><text x="40" y="206" text-anchor="middle" class="sm">0</text><text x="74" y="206" text-anchor="middle" class="sm">1</text><text x="108" y="206" text-anchor="middle" class="sm">2</text><text x="142" y="206" text-anchor="middle" class="sm">3</text><text x="176" y="206" text-anchor="middle" class="sm">4</text><text x="210" y="206" text-anchor="middle" class="sm">5</text><text x="244" y="206" text-anchor="middle" class="sm">6</text><text x="278" y="206" text-anchor="middle" class="sm">7</text><text x="312" y="206" text-anchor="middle" class="sm">8</text><text x="346" y="206" text-anchor="middle" class="sm">9</text><text x="380" y="206" text-anchor="middle" class="sm">10</text><text x="210" y="35" text-anchor="middle" class="mu sm">252</text><text x="312" y="156" text-anchor="middle" class="acc sm">45</text><text x="346" y="176" text-anchor="middle" class="acc sm">10</text><text x="380" y="181" text-anchor="middle" class="acc sm">1</text><text x="215" y="226" text-anchor="middle" class="mu sm">막대 높이 = ₁₀Cᵣ / 2¹⁰ (앞면 횟수 r)</text></svg>
+<figcaption>앞면 8회 이상 = 오른쪽 끝 세 막대. 분자만 더하면 $45+10+1=56$.</figcaption></figure>
+<p class="ans">답: ④ $\frac{56}{2^{10}}$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B30</span> 어떤 시행에서 사건 $A$가 일어날 확률을 $P(0&lt;P&lt;1)$라고 하자. 이 시행을 독립적으로 5회 시행했을 때, 사건 $A$가 3회 일어날 확률 $f(p)$를 최대로 만드는 $P$의 값을 구하라. ① $\frac{1}{5}$ ② $\frac{2}{5}$ ③ $\frac{3}{5}$ ④ $\frac{4}{5}$ ⑤ $\frac{2}{4}$</summary>
+<div class="sol">
+$$f(p)={}_5C_3\,p^3q^2=10p^3(1-p)^2=10(p^5-2p^4+p^3)$$
+<p>최댓값은 극값에서 나오므로 미분한다.</p>
+$$f'(p)=10(5p^4-8p^3+3p^2)=10p^2(5p^2-8p+3)=10p^2(p-1)(5p-3)$$
+<p>$0&lt;p&lt;1$에서 $f'(p)=0$ → $p=\frac35$. 증감표:</p>
+<table>
+<tr><th>$p$</th><th>$0$</th><th>$\cdots$</th><th>$\frac35$</th><th>$\cdots$</th><th>$1$</th></tr>
+<tr><td>$f'(p)$</td><td>$0$</td><td>$+$</td><td>$0$</td><td>$-$</td><td>$0$</td></tr>
+<tr><td>$f(p)$</td><td>$0$</td><td>$\nearrow$</td><td>극대</td><td>$\searrow$</td><td>$0$</td></tr>
+</table>
+<p>따라서 $p=\frac35$일 때 최대이고, 그때 최댓값은 $f\!\left(\frac35\right)=10\times\frac{27}{125}\times\frac4{25}=\frac{216}{625}$.</p>
+<figure class="fig"><svg width="400" height="236" viewBox="0 0 400 236" role="img" aria-label="f(p)=10p³(1-p)² 그래프, p=3/5에서 최대"><line class="ln" x1="50" y1="200" x2="365" y2="200"/><line class="ln" x1="50" y1="200" x2="50" y2="30"/><path class="ln" d="M50,200 L65,199.5 L80,196.8 L95,190.2 L110,179.5 L125,164.8 L140,147.1 L155,127.5 L170,107.8 L185,89.7 L200,75 L215,65.2 L230,61.8 L245,65.4 L260,76.5 L275,94.5 L290,118.1 L305,144.7 L320,170.8 L335,191.4 L350,200"/><line class="lt" x1="230" y1="61.8" x2="230" y2="200"/><line class="lt" x1="50" y1="61.8" x2="230" y2="61.8"/><circle class="dot" cx="230" cy="61.8" r="4"/><text x="230" y="218" text-anchor="middle" class="acc">3/5</text><text x="50" y="218" text-anchor="middle" class="sm">0</text><text x="350" y="218" text-anchor="middle" class="sm">1</text><text x="372" y="204" class="sm">p</text><text x="44" y="66" text-anchor="end" class="sm">216/625</text><text x="240" y="50" class="acc sm">최대</text><text x="200" y="20" text-anchor="middle" class="mu sm">f(p) = ₅C₃ p³(1−p)²</text></svg>
+<figcaption>$0&lt;p&lt;\frac35$에서 증가, $\frac35&lt;p&lt;1$에서 감소. 최대가 되는 $p=\frac35=\frac{r}{n}$.</figcaption></figure>
+<p><span class="fix">※ 책 수정: 책의 증감표는 $f(p)$ 행에 부호가 모두 +로 적혀 있어 틀렸다($\frac35$ 앞은 증가, 뒤는 감소). 또 "최댓값이 $\frac35$"는 "최대가 되는 $p$가 $\frac35$"의 뜻이며 실제 최댓값은 $\frac{216}{625}$이다. 보기 ⑤ $\frac24$는 원문 그대로 둠.</span></p>
+<p class="ans">답: ③ $\frac35$</p></div></details>
+
+<div class="box sum"><div class="lbl">7주차 한눈에 보기</div>
+<table>
+<tr><th>개념</th><th>공식</th><th>언제</th></tr>
+<tr><td>독립시행</td><td>매회 같은 조건, 결과가 서로 영향 없음</td><td>주사위·동전 반복, 경기 반복, 여러 명이 각자 풀기</td></tr>
+<tr><td>독립시행의 정리 (정리 3-8)</td><td>$P_r={}_nC_r\,p^rq^{n-r}$, $p+q=1$</td><td>$n$번 중 정확히 $r$번</td></tr>
+<tr><td>적어도 1번</td><td>$1-P_0=1-q^n$</td><td>예제 3-40, A4</td></tr>
+<tr><td>$k$회 이상</td><td>$P_k+\cdots+P_n$ (배반이라 합)</td><td>B29</td></tr>
+<tr><td>전체 합</td><td>$\sum_{r=0}^{n}P_r=(q+p)^n=1$</td><td>이항정리와 연결</td></tr>
+<tr><td>$p$ 역추적</td><td>주어진 $P_r$로 $p$를 먼저 구함</td><td>A2 (윷 → $p=\frac13$)</td></tr>
+<tr><td>최대가 되는 $p$</td><td>$f(p)={}_nC_rp^r(1-p)^{n-r}$ 미분 → $p=\frac rn$</td><td>B30</td></tr>
+<tr><td>먼저 $k$승</td><td>경우를 나눠 더하거나, 남은 경기를 다 한다고 보고 "$k$번 이상"</td><td>B28</td></tr>
+</table></div>
+</section>

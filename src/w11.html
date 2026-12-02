@@ -1,0 +1,497 @@
+<section class="week" id="w11">
+<h2>11주차 · 4.3 이항분포 · 기하분포</h2>
+
+<p><b>4.3 이항분포</b>: 결과가 "성공/실패" 둘뿐인 시행(베르누이 시행)을 독립적으로 반복할 때 나오는 분포들. 강의 순서는 베르누이 분포 → 이항분포 → 기하분포 → 큰수의 법칙이다.</p>
+
+<table>
+<tr><th>분포</th><th>무엇을 세나</th><th>예</th></tr>
+<tr><td>베르누이 분포</td><td>딱 한 번의 시행에서 성공(1) 또는 실패(0)</td><td>동전 한 번 던지기, 사진이 고양이인가 아닌가(이진 분류)</td></tr>
+<tr><td>이항분포</td><td>베르누이 시행을 $n$번 반복했을 때 성공한 총 횟수</td><td>10번 전송 중 2번 유실될 확률</td></tr>
+<tr><td>기하분포</td><td>처음 성공할 때까지 반복한 시행 횟수</td><td>검색 결과가 처음 클릭될 때까지 걸리는 시도 횟수</td></tr>
+</table>
+
+<h3 id="w11-4-3-1">4.3.1 이항분포</h3>
+<p>동전의 앞·뒤, 양품·불량품, 설문의 예·아니오처럼 서로 상반되는 두 결과만 갖는 실험을 <b>베르누이 실험</b>, 이를 독립적으로 반복하는 것을 <b>베르누이 시행</b>이라 한다. 이항분포에서 중요한 것은 두 가지다: ① 선택지가 두 개, ② $n$번의 시도는 모두 독립.</p>
+
+<div class="box def"><div class="lbl">베르누이 분포 (Bernoulli Distribution)</div>
+성공률이 $p$인 베르누이 실험에서 성공이면 $X=1$, 실패이면 $X=0$으로 정의한 확률변수 $X$의 확률분포. 기호 $X\sim B(1,\,p)$
+<ul>
+<li>시행 횟수: 1번</li>
+<li>확률질량함수: $f(x)=p^x q^{1-x}\ (x=0,1)$, $q=1-p$</li>
+<li>모수: $p$ (모수 = 모집단의 특성을 나타내는 수치)</li>
+<li>기댓값 $E(X)=p$, 분산 $V(X)=pq$</li>
+</ul>
+<table>
+<tr><th>$X$</th><td>0</td><td>1</td><td>합계</td></tr>
+<tr><th>$P(X=x)$</th><td>$q$</td><td>$p$</td><td>1</td></tr>
+</table>
+</div>
+
+<div class="box def"><div class="lbl">이항분포 $B(n,\,p)$</div>
+1회의 시행에서 사건 $A$가 일어날 확률을 $p$, 일어나지 않을 확률을 $q=1-p$라 하자. 이 시행을 독립적으로 $n$회 반복할 때 사건 $A$가 일어나는 횟수를 $X$라 하면
+$$P(X=x)={}_nC_x\,p^x q^{n-x}\quad(x=0,1,2,\cdots,n)$$
+이 확률분포를 <b>이항분포</b>라 하고 $B(n,\,p)$로 나타낸다. $X$는 이항분포 $B(n,\,p)$를 따른다고 하며 $X\sim B(n,\,p)$로 쓴다. ($B$는 Binomial distribution의 첫 글자)
+<ul>
+<li>$n$ = 시행 횟수, $p$ = 1번 시행할 때 사건이 일어날 확률 (모수 2개)</li>
+<li>$X$가 가지는 값: $0$부터 $n$까지의 정수</li>
+</ul>
+<span class="fix">※ 책 수정: 원문 "$n$은 사건이 일어나는 횟수" → 시행 횟수</span>
+</div>
+
+<p>[표 4-7] 확률변수 $X$의 확률분포표</p>
+<table>
+<tr><th>$X$</th><td>0</td><td>1</td><td>2</td><td>$\cdots$</td><td>$n$</td><td>합계</td></tr>
+<tr><th>$P(X=x)$</th><td>${}_nC_0p^0q^n$</td><td>${}_nC_1p^1q^{n-1}$</td><td>${}_nC_2p^2q^{n-2}$</td><td>$\cdots$</td><td>${}_nC_np^nq^0$</td><td>1</td></tr>
+</table>
+<p>각 확률은 $(p+q)^n$의 전개식의 각 항과 같다. 그래서 "이항"분포이고, 합이 $(p+q)^n=1^n=1$이 된다.</p>
+$$(p+q)^n={}_nC_0q^n+{}_nC_1pq^{n-1}+{}_nC_2p^2q^{n-2}+\cdots+{}_nC_np^n$$
+
+<p><b>강의 예</b>: 주사위 한 개를 3번 던지는 독립시행에서 1의 눈이 나오는 횟수를 $X$라 하자.</p>
+<ul>
+<li>① 1의 눈이면 S, 아니면 F: 표본공간 $\{SSS, SSF, SFS, FSS, SFF, FSF, FFS, FFF\}$</li>
+<li>② $X$가 취할 수 있는 값: $0, 1, 2, 3$</li>
+<li>③ $P(X=1)$: SFF, FSF, FFS 세 경우 → ${}_3C_1\left(\frac16\right)^1\left(\frac56\right)^2=\frac{75}{216}=\frac{25}{72}$</li>
+<li>④ 확률질량함수: $f(x)={}_3C_x\left(\frac16\right)^x\left(\frac56\right)^{3-x}\ (x=0,1,2,3)$, 즉 $X\sim B\left(3,\frac16\right)$</li>
+</ul>
+
+<p><b>평균·분산 증명 (강의)</b>: $X_i$를 $i$번째 시행의 성공 여부($X_i=1$: 성공, 확률 $p$ / $X_i=0$: 실패, 확률 $q$)라 하면 $X=X_1+X_2+\cdots+X_n$이다.</p>
+<ul>
+<li>1) 각 베르누이 시행: $E(X_i)=1\cdot p+0\cdot q=p$, $E(X_i^2)=p$, $V(X_i)=p-p^2=pq$</li>
+<li>2) $E(X)=E(X_1)+\cdots+E(X_n)=np$</li>
+<li>3) $X_i$끼리 독립이므로 $V(X)=V(X_1)+\cdots+V(X_n)=npq$</li>
+</ul>
+
+<div class="box def"><div class="lbl">정리 4-5 · 이항분포의 평균, 분산, 표준편차</div>
+확률변수 $X$가 이항분포 $B(n,\,p)$를 따를 때 (단, $q=1-p$)
+<ul>
+<li>평균 $E(X)=np$</li>
+<li>분산 $V(X)=npq$</li>
+<li>표준편차 $\sigma(X)=\sqrt{npq}$</li>
+</ul>
+</div>
+
+<p>예: $X\sim B\left(150,\frac13\right)$이면 $n=150,\ p=\frac13,\ q=\frac23$이므로</p>
+$$E(X)=150\times\frac13=50,\quad V(X)=150\times\frac13\times\frac23=\frac{100}{3},\quad \sigma(X)=\sqrt{\frac{100}{3}}=\frac{10\sqrt3}{3}$$
+
+<div class="box tip"><div class="lbl">핵심</div>
+<ul>
+<li>문제를 읽으면 먼저 "$n$ = 몇 번 하나, $p$ = 한 번에 성공할 확률"을 찾아 $B(n,p)$로 바꾼다. 그다음은 공식 대입.</li>
+<li>평균·표준편차가 주어지면 $np$와 $npq$를 나눠서 $q$부터 구한다: $q=\dfrac{npq}{np}$.</li>
+<li>표준편차가 주어지면 제곱해서 분산으로 바꾼 뒤 쓴다 ($\sigma=4$ → $npq=16$).</li>
+<li>$E(X^2)$가 필요하면 $E(X^2)=V(X)+\{E(X)\}^2=npq+(np)^2$.</li>
+<li>$aX+b$로 바뀌면 $E(aX+b)=aE(X)+b$, $V(aX+b)=a^2V(X)$, $\sigma(aX+b)=|a|\sigma(X)$.</li>
+<li>분산 $npq=np(1-p)$는 $p=\frac12$일 때 최대 $\frac n4$.</li>
+</ul></div>
+
+<details class="ex"><summary><span class="tag">예제 4-16</span> 주사위 한 개를 6회 던져서 3의 배수의 눈이 나오는 횟수를 $X$라 할 때, $P(X=k)={}_6C_k\left(\frac13\right)^k\left(\frac23\right)^{6-k}$이고 $X$는 이항분포 $B(a, b)$를 따른다. 이때 $a, b$의 값을 구하라. (단, $k=0,1,2,3,4,5,6$)</summary>
+<div class="sol">
+<p>주사위에서 3의 배수는 3, 6이므로 3의 배수가 나올 확률 $p=\frac26=\frac13$이다.</p>
+<p>$B(n, p)$에서 $n$은 시행 횟수, $p$는 확률이므로 $n=6$. 따라서 $B(a, b)=B\left(6, \frac13\right)$.</p>
+<p class="ans">답: $a=6,\ b=\frac13$</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-17</span> 이항분포 $B\left(100, \frac15\right)$에서 평균과 분산을 구하라.</summary>
+<div class="sol">
+<p>$E(X)=np$, $V(X)=npq$이므로</p>
+$$E(X)=100\times\frac15=20,\qquad V(X)=100\times\frac15\times\frac45=16$$
+<p class="ans">답: $E(X)=20,\ V(X)=16$</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-18</span> 동전 한 개를 3회 던질 때, 앞면이 나오는 개수를 확률변수 $X$라 하자. 이때 $X$의 표준편차를 구하라.</summary>
+<div class="sol">
+<p>앞면이 나올 확률 $p=\frac12$, 시행 횟수 $n=3$ → $B\left(3, \frac12\right)$.</p>
+$$V(X)=npq=3\times\frac12\times\frac12=\frac34$$
+<p>$\sigma(X)=\sqrt{V(X)}$이므로 $\sigma(X)=\sqrt{\dfrac34}=\dfrac{\sqrt3}{2}$ <span class="fix">※ 책 수정: 원문 "$\sigma(X)=\sqrt{r(X)}$" → $\sqrt{V(X)}$</span></p>
+<p class="ans">답: $\dfrac{\sqrt3}{2}$</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-19</span> 검은 구슬 3개와 빨간 구슬 2개가 들어 있는 주머니에서 구슬을 꺼내어 보고 다시 넣는 시행을 50번 반복했다. 검은 구슬이 나오는 횟수를 확률변수 $X$라 할 때, $X$의 평균을 구하라.</summary>
+<div class="sol">
+<p>다시 넣으므로 매번 확률이 같고 독립이다. 검은 구슬이 나올 확률 $p=\frac35$, $n=50$ → $B\left(50, \frac35\right)$.</p>
+$$E(X)=50\times\frac35=30$$
+<p class="ans">답: 30</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-20</span> 이항분포 $B(n, p)$의 평균이 20, 표준편차가 4라고 할 때, $n$과 $p$의 값을 구하라.</summary>
+<div class="sol">
+<p>$E(X)=np=20$, $V(X)=npq=4^2=16$이므로</p>
+$$20q=16,\quad q=\frac{16}{20}=\frac45\quad\Rightarrow\quad p=1-q=\frac15$$
+<p>$\sigma(X)=\sqrt{npq}=4$에 대입하면</p>
+$$\sqrt{n\times\frac15\times\frac45}=4,\quad \frac{4n}{25}=16,\quad n=100$$
+<p>검산: $np=100\times\frac15=20$ ✔</p>
+<p class="ans">답: $n=100,\ p=\frac15$</p></div></details>
+
+<h3 id="w11-geo">4.3.1-1 기하분포 (강의)</h3>
+<p>교재에는 없고 강의에서만 다룬 내용이다. 이항분포는 성공률 $p$인 베르누이 시행을 <b>정해진 $n$번</b> 반복했을 때 성공한 횟수의 분포였다. 이번에는 <b>처음 성공할 때까지</b> 독립적으로 반복한 횟수에 관한 확률모형을 본다.</p>
+
+<table>
+<tr><th>구분</th><th>이항분포 (Binomial)</th><th>기하분포 (Geometric)</th></tr>
+<tr><td>고정된 것 (Given)</td><td>시행 횟수 $n$, 성공률 $p$</td><td>"첫 성공 1번"이 나올 때 멈춤, 성공률 $p$</td></tr>
+<tr><td>구하려는 변수 ($X$)</td><td>$n$번 중 성공한 횟수 ($0,1,\cdots,n$)</td><td>처음 성공할 때까지의 시행 횟수 ($1,2,3,\cdots$)</td></tr>
+<tr><td>질문의 형태</td><td>"$n$번 하면 몇 번 성공할까?"</td><td>"몇 번 만에 처음 성공할까?"</td></tr>
+</table>
+
+<div class="box def"><div class="lbl">정의 · 기하분포</div>
+매회 성공률이 $p$인 베르누이 시행을 <b>처음 성공할 때까지</b> 독립적으로 반복시행한 <b>횟수</b>($X$)의 확률분포를 모수가 $p$인 <b>기하분포</b>라 한다. 기호 $X\sim G(p)$
+<table>
+<tr><th>$X$의 값</th><th>성공의 경우 (O 성공, X 실패)</th><th>확률 $P(X=x)$</th></tr>
+<tr><td>$X=1$</td><td>O</td><td>$p$</td></tr>
+<tr><td>$X=2$</td><td>XO</td><td>$(1-p)p$</td></tr>
+<tr><td>$X=3$</td><td>XXO</td><td>$(1-p)^2p$</td></tr>
+<tr><td>$X=4$</td><td>XXXO</td><td>$(1-p)^3p$</td></tr>
+<tr><td>$X=5$</td><td>XXXXO</td><td>$(1-p)^4p$</td></tr>
+<tr><td>$\vdots$</td><td>$\vdots$</td><td>$\vdots$</td></tr>
+<tr><td>$X=x$</td><td>X…X ($x-1$번 실패) O</td><td>$(1-p)^{x-1}p$</td></tr>
+</table>
+확률질량함수
+$$f(x)=(1-p)^{x-1}\,p\quad(x=1,2,3,\cdots)$$
+</div>
+
+<div class="box def"><div class="lbl">기하분포의 평균, 분산, 성질</div>
+$X\sim G(p)$, $q=1-p$일 때 (직접 계산은 복잡하므로 결과만 알아둔다. 임의의 $m&gt;0,\ n&gt;0$에 대해)
+<ul>
+<li>① 평균 $E(X)=\dfrac1p$</li>
+<li>② 분산 $V(X)=\dfrac{1-p}{p^2}=\dfrac{q}{p^2}$</li>
+<li>③ $P(X&gt;n)=(1-p)^n$ — 처음 $n$번이 모두 실패할 확률</li>
+<li>④ 비기억성 성질: $P(X&gt;m+n\mid X&gt;n)=P(X&gt;m)=(1-p)^m$</li>
+</ul>
+④ 이유: $P(X&gt;m+n\mid X&gt;n)=\dfrac{P(X&gt;m+n)}{P(X&gt;n)}=\dfrac{q^{m+n}}{q^n}=q^m$
+<p class="mu">(강의 PDF의 빈칸은 위 표준 공식으로 채움)</p>
+</div>
+
+<p><b>비기억성의 의미 (강의 예)</b>: 성공 확률이 $p$인 불안정한 서버에 이미 5번 연속 요청을 실패하고 6번째 요청을 보낸다. "10번 연속 실패했으니 이번엔 성공하겠지?"라고 기대할 수 있을까? 서버는 과거를 기억하지 않으므로(Memoryless) 6번째 시도의 성공 확률은 처음부터 다시 시작하는 것처럼 여전히 $p$이다. 앞에서 몇 번 실패했든 "앞으로 남은 대기 시간"의 분포는 처음과 같다.</p>
+
+<figure class="fig"><svg width="420" height="222" viewBox="0 0 420 222" role="img" aria-label="기하분포 G(0.25)의 확률질량함수 막대그래프. x=1에서 0.25로 가장 크고 x가 1 늘 때마다 0.75배씩 줄어든다"><line class="ln" x1="40" y1="170" x2="410" y2="170"/><rect class="ln" x="60" y="30.0" width="18" height="140.0"/><text x="69" y="186" text-anchor="middle" class="sm">1</text><text x="69" y="25.0" text-anchor="middle" class="mu sm">0.25</text><rect class="ln" x="89" y="65.0" width="18" height="105.0"/><text x="98" y="186" text-anchor="middle" class="sm">2</text><text x="98" y="60.0" text-anchor="middle" class="mu sm">0.1875</text><rect class="ln hl" x="118" y="91.2" width="18" height="78.8"/><text x="127" y="186" text-anchor="middle" class="sm">3</text><text x="127" y="86.2" text-anchor="middle" class="mu sm">0.1406</text><rect class="ln" x="147" y="110.9" width="18" height="59.1"/><text x="156" y="186" text-anchor="middle" class="sm">4</text><text x="156" y="105.9" text-anchor="middle" class="mu sm">0.1055</text><rect class="ln" x="176" y="125.7" width="18" height="44.3"/><text x="185" y="186" text-anchor="middle" class="sm">5</text><rect class="ln" x="205" y="136.8" width="18" height="33.2"/><text x="214" y="186" text-anchor="middle" class="sm">6</text><rect class="ln" x="234" y="145.1" width="18" height="24.9"/><text x="243" y="186" text-anchor="middle" class="sm">7</text><rect class="ln" x="263" y="151.3" width="18" height="18.7"/><text x="272" y="186" text-anchor="middle" class="sm">8</text><rect class="ln" x="292" y="156.0" width="18" height="14.0"/><text x="301" y="186" text-anchor="middle" class="sm">9</text><rect class="ln" x="321" y="159.5" width="18" height="10.5"/><text x="330" y="186" text-anchor="middle" class="sm">10</text><rect class="ln" x="350" y="162.1" width="18" height="7.9"/><text x="359" y="186" text-anchor="middle" class="sm">11</text><rect class="ln" x="379" y="164.1" width="18" height="5.9"/><text x="388" y="186" text-anchor="middle" class="sm">12</text><text x="410" y="204" text-anchor="end" class="mu sm">x (첫 성공까지 시행 횟수)</text><text x="141" y="69.2" class="acc sm">P(X=3)=9/64</text></svg>
+<figcaption>기하분포 $G(0.25)$: $x=1$에서 가장 크고, $x$가 1 늘 때마다 $0.75$배씩 줄어든다(공비 $q$인 등비수열 → "기하"분포).</figcaption></figure>
+
+<p><b>강의 예</b>: $X\sim G(0.25)$인 기하분포에 대해 다음을 구하라.</p>
+<ul>
+<li>(a) 확률질량함수: $f(x)=(0.75)^{x-1}(0.25)\ (x=1,2,3,\cdots)$</li>
+<li>(b) 평균 $E(X)=\dfrac1{0.25}=4$, 분산 $V(X)=\dfrac{0.75}{0.25^2}=\dfrac{0.75}{0.0625}=12$</li>
+<li>(c) $P(X=3)=(0.75)^2(0.25)=\dfrac{9}{64}=0.140625$</li>
+<li>(d) $P(X&gt;5\mid X&gt;3)=P(X&gt;2)=(0.75)^2=\dfrac{9}{16}=0.5625$ (비기억성, $m=2,\ n=3$)</li>
+</ul>
+
+<div class="box tip"><div class="lbl">함정</div>
+<ul>
+<li>이 강의의 기하분포 $X$는 <b>첫 성공까지의 시행 횟수</b>(성공한 그 회차 포함)다. 그래서 $X$는 1부터 시작하고 지수는 $x-1$이다. 다른 책처럼 "실패 횟수"로 세면 $Y=X-1$, $P(Y=y)=q^yp\ (y=0,1,\cdots)$, 평균 $\frac qp$로 달라지니 섞지 않는다.</li>
+<li>$P(X&gt;n)=q^n$ (지수 $n$), $P(X=n)=q^{n-1}p$ (지수 $n-1$). $P(X\le n)=1-q^n$.</li>
+<li>조건부 확률 $P(X&gt;m+n\mid X&gt;n)$은 "지난 $n$번은 잊고" $P(X&gt;m)$으로 바꾼다. 지수에 $m+n$을 넣지 않는다.</li>
+</ul></div>
+
+<h3 id="w11-4-3-2">4.3.2 큰수의 법칙</h3>
+<p>"동전을 10번 던지면 앞면이 정확히 5번 안 나올 수도 있지만, 1만 번, 1억 번 던지면?" 이론으로 계산한 확률(수학적 확률)과 실험으로 얻은 상대도수(통계적 확률)가 일치해 가는지 보는 것이 큰수의 법칙이다.</p>
+
+<p><b>복습</b>: 절댓값 부등식 $|x-3|&lt;1$ → $-1&lt;x-3&lt;1$ → $2&lt;x&lt;4$. 큰수의 법칙 문제는 모두 이 풀이로 $x$의 범위를 구한다.</p>
+
+<div class="box def"><div class="lbl">큰수의 법칙</div>
+1회 시행에서 사건 $A$가 일어날 확률이 $p$인 시행을 독립적으로 $n$회 반복할 때, 사건 $A$가 일어나는 횟수를 $X$라 하면, $n$이 한없이 커질 때 아무리 작은 양수 $\alpha$를 잡아도
+$$\lim_{n\to\infty}P\left(\left|\frac{X}{n}-p\right|&lt;\alpha\right)=1$$
+$\frac Xn$ = 사건 $A$의 <b>통계적 확률</b>(상대도수), $p$ = 사건 $A$의 <b>수학적 확률</b>. 즉 시행 횟수가 클수록 통계적 확률이 수학적 확률에 가까워진다.
+</div>
+
+<p>주사위 한 개를 $n$회 던질 때 1의 눈이 나오는 횟수 $X$는 $B\left(n,\frac16\right)$을 따른다. [표 4-8]은 $n=10, 30, 50$일 때 $P(X=r)={}_nC_r\left(\frac16\right)^r\left(\frac56\right)^{n-r}$의 근삿값이다.</p>
+
+<p>[표 4-8] $n=10, 30, 50$일 때의 확률분포표 ($p=\frac16$)</p>
+<table>
+<tr><th>$P(X=r)$ \ $n$</th><th>10</th><th>30</th><th>50</th></tr>
+<tr><td>$P(X=0)$</td><td>0.1615</td><td>0.0042</td><td>0.0001</td></tr>
+<tr><td>$P(X=1)$</td><td>0.3230</td><td>0.0253</td><td>0.0011</td></tr>
+<tr><td>$P(X=2)$</td><td>0.2907</td><td>0.0733</td><td>0.0054</td></tr>
+<tr><td>$P(X=3)$</td><td>0.1550</td><td>0.1368</td><td>0.0172</td></tr>
+<tr><td>$P(X=4)$</td><td>0.0543</td><td>0.1847</td><td>0.0405</td></tr>
+<tr><td>$P(X=5)$</td><td>0.0130</td><td>0.1921</td><td>0.0745</td></tr>
+<tr><td>$P(X=6)$</td><td>0.0022</td><td>0.1601</td><td>0.1118</td></tr>
+<tr><td>$P(X=7)$</td><td>0.0002</td><td>0.1098</td><td>0.1405</td></tr>
+<tr><td>$P(X=8)$</td><td>0.0000</td><td>0.0631</td><td>0.1510</td></tr>
+<tr><td>$P(X=9)$</td><td></td><td>0.0309</td><td>0.1410</td></tr>
+<tr><td>$P(X=10)$</td><td></td><td>0.0130</td><td>0.1156</td></tr>
+<tr><td>$P(X=11)$</td><td></td><td>0.0047</td><td>0.0841</td></tr>
+<tr><td>$P(X=12)$</td><td></td><td>0.0015</td><td>0.0546</td></tr>
+<tr><td>$P(X=13)$</td><td></td><td>0.0004</td><td>0.0319</td></tr>
+<tr><td>$P(X=14)$</td><td></td><td>0.0001</td><td>0.0169</td></tr>
+<tr><td>$P(X=15)$</td><td></td><td>0.0000</td><td>0.0081</td></tr>
+<tr><td>$P(X=16)$</td><td></td><td></td><td>0.0035</td></tr>
+<tr><td>$P(X=17)$</td><td></td><td></td><td>0.0014</td></tr>
+<tr><td>$P(X=18)$</td><td></td><td></td><td>0.0005</td></tr>
+<tr><td>$P(X=19)$</td><td></td><td></td><td>0.0002</td></tr>
+<tr><td>$P(X=20)$</td><td></td><td></td><td>0.0001</td></tr>
+<tr><td>$P(X=21)$</td><td></td><td></td><td>0.0000</td></tr>
+</table>
+
+<p><b>표로 $P\left(\left|\frac Xn-\frac16\right|&lt;0.1\right)$ 구하기</b>:
+$\left|\frac{x}{n}-\frac16\right|&lt;0.1$ → $-\frac1{10}&lt;\frac xn-\frac16&lt;\frac1{10}$ → $\frac{n}{15}&lt;x&lt;\frac{4n}{15}$. $X$는 이산값(정수)만 가진다. <span class="fix">※ 책 수정: 271쪽 첫 줄 "$\left(\frac xn-\frac16\right)&lt;0.1$"은 절댓값 기호 누락</span></p>
+<ul>
+<li>$n=10$: $0.66\cdots&lt;x&lt;2.66\cdots$ → $P(X=1)+P(X=2)=0.3230+0.2907=0.6137$</li>
+<li>$n=30$: $2&lt;x&lt;8$ → $P(X=3)+\cdots+P(X=7)=0.1368+0.1847+0.1921+0.1601+0.1098=0.7835$ <span class="fix">※ 책 수정: 원문 0.7837 → 0.7835 (표 값의 합, 정확한 이항확률도 0.78352)</span></li>
+<li>$n=50$: $3.33\cdots&lt;x&lt;13.33\cdots$ → $P(X=4)+\cdots+P(X=13)=0.9455$</li>
+</ul>
+<p>$n$이 10, 30, 50으로 커지면 확률이 0.6137, 0.7835, 0.9455로 1에 가까워진다. 즉 통계적 확률이 수학적 확률에 가까워진다.</p>
+
+<figure class="fig"><svg width="460" height="314" viewBox="0 0 460 314" role="img" aria-label="B(n,1/6)의 확률을 상대도수 x/n 위에 그린 막대그래프. n이 10, 30, 50으로 커질수록 1/6 근처 띠 안의 확률이 0.6137, 0.7835, 0.9455로 커진다"><rect class="hl2" x="93.3" y="10" width="130.0" height="258"/><line class="lt" x1="158.3" y1="10" x2="158.3" y2="268"/><line class="ln" x1="50" y1="90" x2="440" y2="90"/><text x="36" y="84" text-anchor="end" class="sm">n=10</text><rect class="ln" x="40.0" y="57.7" width="20.0" height="32.3"/><rect class="ln hl" x="105.0" y="25.4" width="20.0" height="64.6"/><rect class="ln hl" x="170.0" y="31.9" width="20.0" height="58.1"/><rect class="ln" x="235.0" y="59.0" width="20.0" height="31.0"/><rect class="ln" x="300.0" y="79.1" width="20.0" height="10.9"/><rect class="ln" x="365.0" y="87.4" width="20.0" height="2.6"/><rect class="ln" x="430.0" y="89.6" width="20.0" height="0.4"/><text x="440" y="40" text-anchor="end" class="acc sm">띠 안 확률 0.6137</text><line class="ln" x1="50" y1="170" x2="440" y2="170"/><text x="36" y="164" text-anchor="end" class="sm">n=30</text><rect class="ln" x="42.4" y="169.2" width="15.2" height="0.8"/><rect class="ln" x="64.1" y="164.9" width="15.2" height="5.1"/><rect class="ln hl" x="85.8" y="155.3" width="15.2" height="14.7"/><rect class="ln hl" x="107.4" y="142.6" width="15.2" height="27.4"/><rect class="ln hl" x="129.1" y="133.1" width="15.2" height="36.9"/><rect class="ln hl" x="150.8" y="131.6" width="15.2" height="38.4"/><rect class="ln hl" x="172.4" y="138.0" width="15.2" height="32.0"/><rect class="ln hl" x="194.1" y="148.0" width="15.2" height="22.0"/><rect class="ln" x="215.8" y="157.4" width="15.2" height="12.6"/><rect class="ln" x="237.4" y="163.8" width="15.2" height="6.2"/><rect class="ln" x="259.1" y="167.4" width="15.2" height="2.6"/><rect class="ln" x="280.8" y="169.1" width="15.2" height="0.9"/><rect class="ln" x="302.4" y="169.7" width="15.2" height="0.3"/><text x="440" y="120" text-anchor="end" class="acc sm">띠 안 확률 0.7835</text><line class="ln" x1="50" y1="250" x2="440" y2="250"/><text x="36" y="244" text-anchor="end" class="sm">n=50</text><rect class="ln" x="58.5" y="249.8" width="9.1" height="0.2"/><rect class="ln" x="71.5" y="248.9" width="9.1" height="1.1"/><rect class="ln" x="84.5" y="246.6" width="9.1" height="3.4"/><rect class="ln hl" x="97.5" y="241.9" width="9.1" height="8.1"/><rect class="ln hl" x="110.5" y="235.1" width="9.1" height="14.9"/><rect class="ln hl" x="123.5" y="227.6" width="9.1" height="22.4"/><rect class="ln hl" x="136.4" y="221.9" width="9.1" height="28.1"/><rect class="ln hl" x="149.4" y="219.8" width="9.1" height="30.2"/><rect class="ln hl" x="162.4" y="221.8" width="9.1" height="28.2"/><rect class="ln hl" x="175.5" y="226.9" width="9.1" height="23.1"/><rect class="ln hl" x="188.4" y="233.2" width="9.1" height="16.8"/><rect class="ln hl" x="201.4" y="239.1" width="9.1" height="10.9"/><rect class="ln hl" x="214.4" y="243.6" width="9.1" height="6.4"/><rect class="ln" x="227.5" y="246.6" width="9.1" height="3.4"/><rect class="ln" x="240.4" y="248.4" width="9.1" height="1.6"/><rect class="ln" x="253.4" y="249.3" width="9.1" height="0.7"/><rect class="ln" x="266.4" y="249.7" width="9.1" height="0.3"/><rect class="ln" x="279.4" y="249.9" width="9.1" height="0.1"/><text x="440" y="200" text-anchor="end" class="acc sm">띠 안 확률 0.9455</text><text x="50.0" y="284" text-anchor="middle" class="mu sm">0</text><text x="115.0" y="284" text-anchor="middle" class="mu sm">0.1</text><text x="180.0" y="284" text-anchor="middle" class="mu sm">0.2</text><text x="245.0" y="284" text-anchor="middle" class="mu sm">0.3</text><text x="310.0" y="284" text-anchor="middle" class="mu sm">0.4</text><text x="375.0" y="284" text-anchor="middle" class="mu sm">0.5</text><text x="440.0" y="284" text-anchor="middle" class="mu sm">0.6</text><text x="158.3" y="298" text-anchor="middle" class="sm">1/6</text><text x="440" y="298" text-anchor="end" class="mu sm">상대도수 x/n</text></svg>
+<figcaption>$B\left(n,\frac16\right)$의 확률을 상대도수 $\frac xn$ 위에 그린 것. 색 띠가 $\left|\frac xn-\frac16\right|&lt;0.1$ 구간, 칠한 막대가 띠 안에 든 값이다. $n$이 커질수록 막대가 $\frac16$ 근처로 몰려 띠 안 확률이 1에 가까워진다.</figcaption></figure>
+
+<div class="box tip"><div class="lbl">핵심</div>
+<ul>
+<li>풀이 3단계: ① $\left|\frac xn-p\right|&lt;\alpha$ → $n(p-\alpha)&lt;x&lt;n(p+\alpha)$ ② $n$ 대입해 범위 안의 <b>정수</b> $x$만 고르기 ③ 그 $P(X=x)$를 표에서 찾아 더하기.</li>
+<li>부등호가 $&lt;$이므로 경계값은 들어가지 않는다 ($2&lt;x&lt;8$이면 $x=3,\cdots,7$).</li>
+<li>범위 안에 정수가 없으면 확률은 0 (예제 4-23 $n=10$).</li>
+<li>㉠ 통계적 확률($\frac Xn$, 상대도수)이 ㉡ 수학적 확률($p$)에 가까워진다 — 용어 순서를 묻는 문제가 나온다.</li>
+</ul></div>
+
+<details class="ex"><summary><span class="tag">예제 4-21</span> 주사위를 $n$번 던져서 1의 눈이 나온 횟수를 $r$이라 할 때, $n=12$에 대해 $\frac16-0.1&lt;\frac{r}{n}&lt;\frac16+0.1$이 되는 확률 $p_r$을 구하라.</summary>
+<div class="sol">
+$$\frac16-\frac{1}{10}&lt;\frac{r}{12}&lt;\frac16+\frac{1}{10}\ \Rightarrow\ \frac{4}{60}&lt;\frac{r}{12}&lt;\frac{16}{60}\ \Rightarrow\ \frac45&lt;r&lt;\frac{16}{5}\ \Rightarrow\ 0.8&lt;r&lt;3.2$$
+<p>$r$은 이산값이므로 $r=1, 2, 3$.</p>
+$$p_r={}_{12}C_1\left(\frac16\right)^1\left(\frac56\right)^{11}+{}_{12}C_2\left(\frac16\right)^2\left(\frac56\right)^{10}+{}_{12}C_3\left(\frac16\right)^3\left(\frac56\right)^9$$
+<p>$\frac{5^9}{6^{12}}$로 묶으면 $12\cdot5^2+66\cdot5+220=300+330+220=850$이므로</p>
+$$p_r=\frac{5^9}{6^{12}}\times850\fallingdotseq0.763$$
+<p class="ans">답: 약 0.763</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-22</span> [예제 4-21]에서 $n=20$일 때, 확률 $p_r$을 구하라.</summary>
+<div class="sol">
+$$\frac16-\frac{1}{10}&lt;\frac{r}{20}&lt;\frac16+\frac{1}{10}\ \Rightarrow\ \frac43&lt;r&lt;\frac{16}{3}\ (1.33\cdots&lt;r&lt;5.33\cdots)$$
+<p>$r$은 이산값이므로 $r=2, 3, 4, 5$.</p>
+$$p_r={}_{20}C_2\left(\frac16\right)^2\left(\frac56\right)^{18}+{}_{20}C_3\left(\frac16\right)^3\left(\frac56\right)^{17}+{}_{20}C_4\left(\frac16\right)^4\left(\frac56\right)^{16}+{}_{20}C_5\left(\frac16\right)^5\left(\frac56\right)^{15}$$
+<p>$\frac{5^{15}}{6^{20}}$로 묶으면 $190\cdot5^3+1140\cdot5^2+4845\cdot5+15504=23750+28500+24225+15504=91979$이므로</p>
+$$p_r=\frac{5^{15}}{6^{20}}\times91979\fallingdotseq0.768$$
+<p>$n=12$일 때 0.763보다 커졌다(큰수의 법칙).</p>
+<p class="ans">답: 약 0.768</p></div></details>
+
+<details class="ex"><summary><span class="tag">예제 4-23</span> [표 4-8]을 참조하여 다음을 구하라. 주사위 한 개를 $n$회 던져 1의 눈이 나오는 횟수를 $X$라 할 때, $n=10,\ n=30$에서 $P\left(\left|\frac{X}{n}-\frac{1}{6}\right|&lt;0.01\right)$의 값을 각각 구하라.</summary>
+<div class="sol">
+$$-\frac{1}{100}&lt;\frac{x}{n}-\frac{1}{6}&lt;\frac{1}{100}\ \Rightarrow\ \frac{94}{600}&lt;\frac{x}{n}&lt;\frac{106}{600}\ \Rightarrow\ \frac{47n}{300}&lt;x&lt;\frac{53n}{300}$$
+<p>i) $n=10$: $\frac{470}{300}&lt;x&lt;\frac{530}{300}$, 즉 $1.566\cdots&lt;x&lt;1.766\cdots$. 이 범위에 정수가 없으므로 확률은 0.</p>
+<p>ii) $n=30$: $\frac{1410}{300}&lt;x&lt;\frac{1590}{300}$, 즉 $4.7&lt;x&lt;5.3$ → $X=5$. 표에서 $P(X=5)=0.1921$.</p>
+<p class="ans">답: $n=10$일 때 0, $n=30$일 때 0.1921</p></div></details>
+
+<h3 id="w11-drill">연습문제</h3>
+
+<p><b>Section 4.3 연습문제</b></p>
+
+<details class="ex drill"><summary><span class="tag">A1</span> 이항분포 $B(n,\ p)$를 따르는 확률변수 $X$가 있다. $E(X)=2,\ \sigma(X)=1$일 때, $P(X=2)$의 값을 구하라. ① $\frac{1}{4}$ ② $\frac{1}{2}$ ③ $\frac{3}{8}$ ④ $\frac{1}{5}$ ⑤ $\frac{2}{5}$</summary>
+<div class="sol">
+<p>$E(X)=np=2$, $V(X)=npq=1^2=1$이므로 $2q=1$, $q=\frac12$, $p=\frac12$.</p>
+<p>$npq=\frac n4=1$ → $n=4$.</p>
+$$P(X=2)={}_4C_2\left(\frac{1}{2}\right)^2\left(\frac{1}{2}\right)^2=6\times\frac{1}{16}=\frac{3}{8}$$
+<p class="ans">답: ③ $\frac38$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A2</span> 동전 2개를 동시에 던지는 시행을 480회 반복시행할 때, 2개 모두 앞면이 나오는 횟수 $X$의 평균과 표준편차를 구하라.</summary>
+<div class="sol">
+<p>한 번에 2개 모두 앞면일 확률 $p=\frac12\times\frac12=\frac14$ → $B\left(480,\frac14\right)$.</p>
+$$E(X)=480\times\frac{1}{4}=120,\quad V(X)=480\times\frac{1}{4}\times\frac{3}{4}=90,\quad \sigma(X)=\sqrt{90}=3\sqrt{10}$$
+<p class="ans">답: $E(X)=120,\ \sigma(X)=3\sqrt{10}$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A3</span> 동전 한 개를 $n$회 던져서 앞면이 나오는 횟수 $X$에 대하여 $E(X)=10$일 때, $2X+3$의 분산을 구하라.</summary>
+<div class="sol">
+<p>$p=\frac12$ → $X\sim B\left(n,\frac12\right)$ <span class="fix">※ 책 수정: 원문 "$B(n,\ p)=\left(n,\ \frac{1}{2}\right)$" → $B\left(n,\frac12\right)$</span></p>
+$$E(X)=\frac{n}{2}=10\ \Rightarrow\ n=20,\qquad V(X)=20\times\frac{1}{2}\times\frac{1}{2}=5$$
+$$V(2X+3)=2^2V(X)=4\times5=20$$
+<p class="ans">답: 20</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A4</span> 이항분포 $B(10,\ p)$에서 분산이 최대가 될 때의 이항분포의 평균을 구하라. <br>Hint 이차식의 최댓값: $ax^2+bx+c=a\left(x+\frac{b}{2a}\right)^2-\frac{b^2-4ac}{4a}$, $a&lt;0$이면 $x=-\frac{b}{2a}$에서 최댓값 $-\frac{b^2-4ac}{4a}$</summary>
+<div class="sol">
+<p>$V(X)=npq$에 $q=1-p$를 대입하면</p>
+$$np(1-p)=-n(p^2-p)=-n\left(p^2-p+\frac14-\frac14\right)=-n\left(p-\frac{1}{2}\right)^2+\frac{n}{4}$$
+<p>따라서 $p=\frac12$일 때 최댓값 $\frac n4$.</p>
+$$E(X)=np=10\times\frac{1}{2}=5$$
+<p><span class="fix">※ 책 수정: Hint 원문 "$a&gt;0$"일 때 최댓값 → 최댓값은 $a&lt;0$일 때 (위로 볼록)</span></p>
+<p class="ans">답: 5</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A5</span> 주사위 한 개를 10회 던져서 3의 눈이 나오는 횟수 $X$에 대하여 $4^X$원의 상금을 받기로 하였다. 이때 상금의 기댓값을 구하라.</summary>
+<div class="sol">
+<p>$p=\frac16$ → $X\sim B\left(10,\frac16\right)$. $4^x$를 $\left(\frac16\right)^x$와 합쳐 이항정리를 쓴다.</p>
+$$E(4^X)=\sum_{x=0}^{10}4^x\,{}_{10}C_x\left(\frac{1}{6}\right)^x\left(\frac{5}{6}\right)^{10-x}=\sum_{x=0}^{10}{}_{10}C_x\left(\frac{4}{6}\right)^x\left(\frac{5}{6}\right)^{10-x}=\left(\frac{4}{6}+\frac{5}{6}\right)^{10}=\left(\frac{3}{2}\right)^{10}$$
+<p>($\approx57.67$원)</p>
+<p class="ans">답: $\left(\frac32\right)^{10}$원</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A6</span> 타율이 3할인 야구선수가 10번 타석에서 안타를 친 횟수를 $X$라 할 때, $P(X\le 8)$을 구하라. ① $1-\left(\frac{7}{30}\right)\left(\frac{3}{10}\right)^{10}$ ② $1-\left(\frac{71}{3}\right)\left(\frac{3}{10}\right)^{10}$ ③ $1-\left(\frac{72}{3}\right)\left(\frac{3}{10}\right)^{10}$ ④ $1-\left(\frac{73}{3}\right)\left(\frac{3}{10}\right)^{10}$ ⑤ $1-\left(\frac{74}{3}\right)\left(\frac{3}{10}\right)^{10}$</summary>
+<div class="sol">
+<p>$p=\frac3{10}$ → $B\left(10,\frac{3}{10}\right)$. 여사건을 쓴다.</p>
+$$\begin{aligned}P(X\le8)&amp;=1-\{P(X=9)+P(X=10)\}\\&amp;=1-\left\{10\left(\frac{3}{10}\right)^9\left(\frac{7}{10}\right)+\left(\frac{3}{10}\right)^{10}\right\}\\&amp;=1-\left\{10\left(\frac{3}{10}\right)^{10}\left(\frac{10}{3}\right)\left(\frac{7}{10}\right)+\left(\frac{3}{10}\right)^{10}\right\}\\&amp;=1-\left(\frac{70}{3}+1\right)\left(\frac{3}{10}\right)^{10}=1-\left(\frac{73}{3}\right)\left(\frac{3}{10}\right)^{10}\end{aligned}$$
+<p class="ans">답: ④</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A7</span> 동전 3개를 던지는 시행을 8번 반복할 때 2개는 앞면, 1개는 뒷면이 나오는 횟수를 확률변수 $X$라고 할 때, $X$의 평균을 구하라. ① 1 ② 2 ③ 3 ④ 4 ⑤ 5</summary>
+<div class="sol">
+<p>한 번의 시행에서 앞면 2개, 뒷면 1개일 확률: ${}_3C_2\left(\frac{1}{2}\right)^2\left(\frac{1}{2}\right)^1=\frac{3}{8}$</p>
+<p>따라서 $X\sim B\left(8,\frac38\right)$이고 $E(X)=8\times\frac{3}{8}=3$.</p>
+<p class="ans">답: ③ 3</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A8</span> 갑과 을이 가위바위보를 27번 시행한다. 갑이 을에게 이기는 횟수를 $X$라고 할 때, $E(X^2)$의 값을 구하라. ① 83 ② 84 ③ 85 ④ 86 ⑤ 87</summary>
+<div class="sol">
+<p>갑이 이길 확률 $\frac13$ → $B\left(27,\frac13\right)$.</p>
+$$E(X)=27\times\frac{1}{3}=9,\quad V(X)=27\times\frac{1}{3}\times\frac{2}{3}=6$$
+<p>$V(X)=E(X^2)-\{E(X)\}^2$이므로 $6=E(X^2)-81$, $E(X^2)=87$.</p>
+<p class="ans">답: ⑤ 87</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A9</span> 동전 한 개를 4회 던질 때 앞면이 나오는 횟수를 $X$라 한다. $(X-a)^2$의 기댓값의 최솟값을 구하라. ① 1 ② 2 ③ 3 ④ 4 ⑤ 5</summary>
+<div class="sol">
+<p>$X\sim B\left(4,\frac12\right)$: $E(X)=2$, $V(X)=4\times\frac12\times\frac12=1$, $E(X^2)=V(X)+\{E(X)\}^2=5$.</p>
+$$E\{(X-a)^2\}=E(X^2)-2aE(X)+a^2=a^2-4a+5=(a-2)^2+1$$
+<p>$a=2$일 때 최솟값 1. (최솟값은 항상 $a=E(X)$일 때의 $V(X)$이다.)</p>
+<p class="ans">답: ① 1</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A10</span> 확률변수 $X$의 확률분포가 $P(X=x)={}_{200}C_x\left(\frac{1}{5}\right)^x\left(\frac{4}{5}\right)^{200-x}$ $(x=0,1,2,\cdots,200)$일 때, 확률변수에 대하여 $\sigma(9X-4)+E(3X-4)+V(3X-4)$의 값을 구하라. ① $404+3\sqrt2$ ② $404+6\sqrt2$ ③ $404+9\sqrt2$ ④ $404+36\sqrt2$ ⑤ $404+15\sqrt2$</summary>
+<div class="sol">
+<p>$X\sim B\left(200,\frac15\right)$: $E(X)=40$, $V(X)=200\times\frac15\times\frac45=32$, $\sigma(X)=4\sqrt2$.</p>
+$$E(3X-4)=120-4=116,\quad V(3X-4)=9\times32=288,\quad \sigma(9X-4)=9\times4\sqrt2=36\sqrt2$$
+<p>합: $116+288+36\sqrt2=404+36\sqrt2$</p>
+<p class="ans">답: ④ $404+36\sqrt2$</p></div></details>
+
+<p>(A11~A13) 다음 이항분포표를 이용하여 물음에 답하라. (표의 값은 [표 4-8]과 같은 $B\left(n,\frac16\right)$의 값)</p>
+<table>
+<tr><th>$P(X=K)$ \ $n$</th><th>10</th><th>30</th><th>50</th></tr>
+<tr><td>$P(X=0)$</td><td>0.1615</td><td>0.0042</td><td>0.0001</td></tr>
+<tr><td>$P(X=1)$</td><td>0.3230</td><td>0.0253</td><td>0.0011</td></tr>
+<tr><td>$P(X=2)$</td><td>0.2907</td><td>0.0733</td><td>0.0054</td></tr>
+<tr><td>$P(X=3)$</td><td>0.1550</td><td>0.1368</td><td>0.0172</td></tr>
+<tr><td>$P(X=4)$</td><td>0.0543</td><td>0.1847</td><td>0.0405</td></tr>
+<tr><td>$P(X=5)$</td><td>0.0130</td><td>0.1921</td><td>0.0745</td></tr>
+<tr><td>$P(X=6)$</td><td>0.0022</td><td>0.1601</td><td>0.1118</td></tr>
+<tr><td>$P(X=7)$</td><td>0.0002</td><td>0.1098</td><td>0.1405</td></tr>
+<tr><td>$P(X=8)$</td><td>0.0000</td><td>0.0631</td><td>0.1510</td></tr>
+<tr><td>$P(X=9)$</td><td>…</td><td>0.0309</td><td>0.1410</td></tr>
+</table>
+
+<details class="ex drill"><summary><span class="tag">A11</span> 이항분포표를 이용하여 $P(X&lt;1.9)$를 구하라. (단, $n=10$) ① 0.4845 ② 0.4840 ③ 0.3230 ④ 0.2907 ⑤ 0.2093</summary>
+<div class="sol">
+<p>$X$는 이산값이므로 $X&lt;1.9$ → $X=0, 1$.</p>
+$$P(X&lt;1.9)=P(X=0)+P(X=1)=0.1615+0.3230=0.4845$$
+<p class="ans">답: ① 0.4845</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A12</span> 이항분포표를 이용하여 $P(1.8&lt;X&lt;4.8)$을 구하라. (단, $n=30$) ① 0.1847 ② 0.3215 ③ 0.3948 ④ 0.4201 ⑤ 0.4242</summary>
+<div class="sol">
+<p>$1.8&lt;X&lt;4.8$ → $X=2, 3, 4$.</p>
+$$P(X=2)+P(X=3)+P(X=4)=0.0733+0.1368+0.1847=0.3948$$
+<p class="ans">답: ③ 0.3948</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A13</span> 주사위 한 개를 $n$회 던져서 5의 눈이 나오는 횟수를 $X$라고 할 때, 이항분포표를 이용하여 $\left|\frac{X}{n}-\frac{1}{6}\right|&lt;0.1$의 확률을 구하라. (단, $n=30$) ① 0.7835 ② 0.6723 ③ 0.4313 ④ 0.2466 ⑤ 0.1368</summary>
+<div class="sol">
+$$-\frac{1}{10}&lt;\frac{X}{30}-\frac{1}{6}&lt;\frac{1}{10}\ \Rightarrow\ 2&lt;X&lt;8$$
+<p>$X=3,4,5,6,7$이므로</p>
+$$0.1368+0.1847+0.1921+0.1601+0.1098=0.7835$$
+<p class="ans">답: ① 0.7835</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A14</span> (사진 판독 불가 부분 있음) 주사위 한 개를 $n$회 던져 [?](어떤 눈)이 나오는 횟수를 $X$라고 할 때, 다음 표를 이용하여 $P\left(\left|\frac{X}{n}-\frac{1}{6}\right|&lt;0.01\right)$을 구하라. (단, $n=50$) <br>표: $P(X=6)=0.1118$, $P(X=7)=0.1405$, $P(X=8)=0.1510$, $P(X=9)=0.1410$, $P(X=10)=0.1156$</summary>
+<div class="sol">
+<p>사진이 흔들려 문장 일부(어떤 눈인지)는 [?]로 남겼다. 표 값은 $B(50,\tfrac16)$으로 직접 계산해 흐린 숫자와 맞는 것을 확인했다.</p>
+<p>$n=50$일 때:</p>
+$$-\frac{1}{100}&lt;\frac{x}{50}-\frac{1}{6}&lt;\frac{1}{100}\ \Rightarrow\ \frac{2350}{300}&lt;x&lt;\frac{2650}{300}\ \Rightarrow\ 7.83\cdots&lt;x&lt;8.83\cdots$$
+<p>$x$는 이산값이므로 $X=8$ → $P(X=8)=0.1510$.</p>
+<p class="ans">답: 0.1510</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">A15</span> 확률변수 $X$의 확률분포가 $P(X=k)={}_nC_k\,p^kq^{n-k}$ $(p+q=1,\ 0&lt;p&lt;1,\ k=0,1,2,\cdots,n)$일 때, $f(X)=\sum_{k=0}^{n}(X-k)^2P(X=k)$를 만족하는 최솟값을 구하라. ① $E(X)$ ② $E(X^2)$ ③ $\sigma(X)$ ④ $V(X)$ ⑤ $\{E(X)\}^2$</summary>
+<div class="sol">
+$$f(X)=\sum_{k=0}^{n}(X^2-2kX+k^2)P(X=k)=X^2\sum P(X=k)-2X\sum kP(X=k)+\sum k^2P(X=k)$$
+<p>$\sum P(X=k)=1$, $\sum kP(X=k)=E(X)$, $\sum k^2P(X=k)=E(X^2)$이므로</p>
+$$\begin{aligned}f(X)&amp;=X^2-2XE(X)+E(X^2)\\&amp;=\{X-E(X)\}^2+E(X^2)-\{E(X)\}^2\\&amp;=(X-m)^2+V(X)\quad(m=E(X))\end{aligned}$$
+<p>따라서 $X=m$일 때 최솟값 $V(X)$. (A9를 일반화한 것) <span class="fix">※ 책 수정: 풀이에서 $m$을 정의 없이 씀 → $m=E(X)$. 또 함수의 변수로 확률변수 기호 $X$를 그대로 써서 헷갈리는데, 여기서 $X$는 실수 변수로 읽는다.</span></p>
+<p class="ans">답: ④ $V(X)$</p></div></details>
+
+<p><b>기하분포 연습문제 (자작)</b></p>
+
+<details class="ex drill"><summary><span class="tag">G1</span> (자작) $X\sim G\left(\frac13\right)$일 때 $P(X=4)$와 $P(X&gt;4)$를 구하라.</summary>
+<div class="sol">
+<p>$f(x)=\left(\frac23\right)^{x-1}\frac13$이므로</p>
+$$P(X=4)=\left(\frac23\right)^3\frac13=\frac{8}{81},\qquad P(X&gt;4)=\left(\frac23\right)^4=\frac{16}{81}$$
+<p class="ans">답: $P(X=4)=\frac{8}{81}$, $P(X&gt;4)=\frac{16}{81}$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">G2</span> (자작) 주사위 한 개를 6의 눈이 처음 나올 때까지 던진다. 던진 횟수 $X$의 평균과 분산을 구하라.</summary>
+<div class="sol">
+<p>$p=\frac16$ → $X\sim G\left(\frac16\right)$.</p>
+$$E(X)=\frac1p=6,\qquad V(X)=\frac{1-p}{p^2}=\frac{5/6}{1/36}=30$$
+<p class="ans">답: $E(X)=6$, $V(X)=30$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">G3</span> (자작) 슛 성공률이 0.2인 선수가 첫 골을 넣을 때까지 슛을 쏜다. 슛을 3번 넘게 쏘아야 할 확률과, 3번 안에 첫 골을 넣을 확률을 구하라.</summary>
+<div class="sol">
+<p>$X\sim G(0.2)$. "3번 넘게" = 처음 3번이 모두 실패.</p>
+$$P(X&gt;3)=(0.8)^3=0.512,\qquad P(X\le3)=1-0.512=0.488$$
+<p>검산: $0.2+0.8\times0.2+0.8^2\times0.2=0.2+0.16+0.128=0.488$ ✔</p>
+<p class="ans">답: 0.512, 0.488</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">G4</span> (자작) 요청이 성공할 확률이 0.1인 서버에 이미 5번 연속 요청을 실패했다. 앞으로 3번을 더 보내도(8번째 요청까지) 여전히 성공하지 못할 확률을 구하라.</summary>
+<div class="sol">
+<p>첫 성공까지의 요청 횟수 $X\sim G(0.1)$. 구하는 것은 $P(X&gt;8\mid X&gt;5)$.</p>
+<p>비기억성: $P(X&gt;5+3\mid X&gt;5)=P(X&gt;3)=(0.9)^3=0.729$</p>
+<p>(직접: $\frac{0.9^8}{0.9^5}=0.9^3$)</p>
+<p class="ans">답: 0.729</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">G5</span> (자작) 기하분포 $G(p)$를 따르는 $X$의 평균이 4일 때, $p$, $V(X)$, $P(X=2)$를 구하라.</summary>
+<div class="sol">
+<p>$E(X)=\frac1p=4$ → $p=\frac14$, $q=\frac34$.</p>
+$$V(X)=\frac{q}{p^2}=\frac{3/4}{1/16}=12,\qquad P(X=2)=qp=\frac34\times\frac14=\frac{3}{16}$$
+<p class="ans">답: $p=\frac14$, $V(X)=12$, $P(X=2)=\frac3{16}$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">G6</span> (자작) 자유투 성공률이 0.6인 선수가 처음 성공할 때까지 자유투를 던진다. 처음 성공이 짝수 번째 시도에서 나올 확률을 구하라.</summary>
+<div class="sol">
+<p>$X\sim G(0.6)$, $q=0.4$. 짝수 번째 $x=2k$의 확률을 모두 더한다(공비 $q^2$인 등비급수).</p>
+$$\sum_{k=1}^{\infty}q^{2k-1}p=\frac{qp}{1-q^2}=\frac{0.4\times0.6}{1-0.16}=\frac{0.24}{0.84}=\frac27$$
+<p class="ans">답: $\frac27$</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">G7</span> (자작) 불량률이 5%인 공정에서 제품을 하나씩 검사한다. (1) 20개를 검사할 때 불량품 개수 $X$의 분포와 평균 (2) 처음 불량품이 나올 때까지 검사한 개수 $Y$의 분포와 평균 (3) $P(Y\le2)$를 구하라.</summary>
+<div class="sol">
+<p>(1) 검사 횟수 20이 고정, 불량품 "개수" → 이항분포 $X\sim B(20,\,0.05)$, $E(X)=20\times0.05=1$.</p>
+<p>(2) "처음 나올 때까지" 시행 횟수 → 기하분포 $Y\sim G(0.05)$, $E(Y)=\frac1{0.05}=20$.</p>
+<p>(3) $P(Y\le2)=1-P(Y&gt;2)=1-(0.95)^2=1-0.9025=0.0975$</p>
+<p class="ans">답: (1) $B(20,0.05)$, 1 (2) $G(0.05)$, 20 (3) 0.0975</p></div></details>
+
+<p><b>Chapter 04 연습문제 (B) — 4.3</b></p>
+
+<details class="ex drill"><summary><span class="tag">B14</span> 평균이 6, 분산이 2인 이항분포를 따르는 확률변수를 $X$라 한다. 이때 $X=2$일 확률을 구하라. ① ${}_9C_2\left(\frac{1}{3}\right)^2\left(\frac{2}{3}\right)^7$ ② ${}_7C_2\left(\frac{1}{3}\right)^2\left(\frac{2}{3}\right)^5$ ③ ${}_9C_2\left(\frac{1}{3}\right)^9$ ④ ${}_9C_2\left(\frac{2}{3}\right)^2\left(\frac{1}{3}\right)^7$ ⑤ ${}_7C_2\left(\frac{2}{3}\right)^2\left(\frac{1}{3}\right)^5$</summary>
+<div class="sol">
+<p>$np=6$, $np(1-p)=2$ → $6(1-p)=2$, $p=\frac23$, $n=\frac{6}{2/3}=9$.</p>
+$$P(X=2)={}_9C_2\left(\frac{2}{3}\right)^2\left(\frac{1}{3}\right)^7$$
+<p class="ans">답: ④</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B15</span> 한 테니스 국가대표 선수의 서브 성공률이 75%이다. 이 선수가 100번의 서브를 시도할 때, 성공하는 횟수 $X$의 평균과 표준편차를 구하라. ① $70,\ 2\sqrt{3}$ ② $70,\ \frac{5}{2}\sqrt{3}$ ③ $75,\ \frac{3}{2}\sqrt{3}$ ④ $75,\ 2\sqrt{2}$ ⑤ $75,\ \frac{5}{2}\sqrt{3}$</summary>
+<div class="sol">
+<p>$X\sim B\left(100,\frac34\right)$.</p>
+$$E(X)=100\times\frac{3}{4}=75,\quad V(X)=100\times\frac{3}{4}\times\frac{1}{4}=\frac{75}{4},\quad \sigma(X)=\frac{\sqrt{75}}{2}=\frac{5}{2}\sqrt{3}$$
+<p class="ans">답: ⑤</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B16</span> 동전을 5회 던질 때, 앞면이 나오는 횟수를 확률변수 $X$로 하는 확률분포에서 $aX-b$의 평균이 0, 분산이 1일 때, $ab$의 값을 구하라. ① −2 ② −1 ③ 1 ④ 2 ⑤ 4</summary>
+<div class="sol">
+<p>$X\sim B\left(5,\frac12\right)$: $E(X)=\frac52$, $V(X)=\frac54$.</p>
+<p>$E(aX-b)=\frac52a-b=0$ → $b=\frac52a$</p>
+<p>$V(aX-b)=a^2\cdot\frac54=1$ → $a^2=\frac45$</p>
+$$ab=a\times\frac52a=\frac52a^2=\frac52\times\frac45=2$$
+<p><span class="fix">※ 책 수정: 문제에 $a&gt;0$ 조건이 없으므로 $a=\pm\frac{2}{\sqrt5}$. 다만 $ab=\frac52a^2$이라 답은 부호와 관계없이 2.</span></p>
+<p class="ans">답: ④ 2</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B17</span> 어느 항공노선에서 예약한 사람이 사전 통보 없이 탑승하지 않는 경우가 40명 중 2명 발생한다. 좌석 수가 80명인 비행기에 81명이 좌석을 예약한 경우 좌석이 부족하게 될 확률을 구하라. (단, $(0.95)^{81}=0.0157,\ (0.95)^{82}=0.0149$) ① 0.00128 ② 0.00149 ③ 0.00157 ④ 0.0149 ⑤ 0.0157</summary>
+<div class="sol">
+<p>탑승할 확률 $\frac{38}{40}=0.95$ → 탑승 인원 $X\sim B(81,\,0.95)$.</p>
+<p>좌석이 부족하려면 81명 모두 와야 한다.</p>
+$$P(X=81)={}_{81}C_{81}(0.95)^{81}(0.05)^0=(0.95)^{81}=0.0157$$
+<p class="ans">답: ⑤ 0.0157</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B18</span> 다음은 큰수의 법칙을 설명하는 내용이다. 이때 ㉠, ㉡에 알맞은 용어를 차례대로 나타낸 것을 찾아라. <br>"어떤 시행에서 사건 $A$가 일어날 확률이 $p$이고 $n$회의 독립시행에서 사건 $A$가 일어나는 횟수를 $X$라 하면 임의의 작은 양수 $\alpha$에 대하여 $\lim_{n\to\infty}P\left(\left|\frac{X}{n}-p\right|&lt;\alpha\right)=1$이 성립한다. 따라서 큰 수의 법칙은 시행 횟수 $n$을 크게 할수록 사건 $A$가 일어나는 횟수에 대한 상대도수인 ㉠ 확률이 사건 $A$가 일어나는 ㉡ 확률에 가까워짐을 뜻한다. 큰 수의 법칙에 의하여 자연현상이나 사회현상에 대하여 ㉡ 확률을 알 수 없는 경우에는 ㉠ 확률을 대신 사용할 수 있다." <br>① 통계적, 경험적 ② 경험적, 확률적 ③ 경험적, 통계적 ④ 확률적, 수학적 ⑤ 통계적, 수학적</summary>
+<div class="sol">
+<p>㉠ 상대도수 $\frac Xn$ = 통계적 확률, ㉡ $p$ = 수학적 확률.</p>
+<p><span class="fix">※ 책 수정: 원문은 확률을 "$P$", 양수를 "$a$"로 썼으나 식의 $p$, $\alpha$와 같은 것</span></p>
+<p class="ans">답: ⑤ 통계적, 수학적</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B19</span> 주사위 한 개를 $n$회 던져서 2가 나오는 횟수를 $x$라 한다. 다음 확률분포를 이용하여 $n=50$일 때, $P\left(\left|\frac{x}{n}-\frac{1}{6}\right|&lt;0.01\right)$의 값을 구하라. <br>($n=50$) $P(X=0)=0.0001$, $P(X=1)=0.0011$, $P(X=2)=0.0054$, $P(X=3)=0.0172$, $P(X=4)=0.0405$, $P(X=5)=0.0745$, $P(X=6)=0.1118$, $P(X=7)=0.1405$, $P(X=8)=0.1510$, $P(X=9)=0.1410$</summary>
+<div class="sol">
+$$-\frac{1}{100}&lt;\frac{x}{n}-\frac{1}{6}&lt;\frac{1}{100}\ \Rightarrow\ \frac{94}{600}&lt;\frac{x}{n}&lt;\frac{106}{600}\ \Rightarrow\ \frac{47n}{300}&lt;x&lt;\frac{53n}{300}$$
+<p>$n=50$: $\frac{2350}{300}&lt;x&lt;\frac{2650}{300}$, 즉 $7.833\cdots&lt;x&lt;8.833\cdots$ → $X=8$.</p>
+<p>$P(X=8)=0.1510$</p>
+<p class="ans">답: 0.1510</p></div></details>
+
+<details class="ex drill"><summary><span class="tag">B20</span> 주사위 한 개를 $n$회 던져서 2가 나오는 횟수를 $X$라 할 때, 위의 이항분포표를 이용하여 $\left|\frac{X}{n}-\frac{1}{6}\right|&lt;0.01$의 확률을 구하라. (단, $n=50$) ① 0.1118 ② 0.0745 ③ 0.1405 ④ 0.1410 ⑤ 0.1510</summary>
+<div class="sol">
+$$\left|\frac{X}{50}-\frac{1}{6}\right|&lt;\frac{1}{100}\iff\frac{1}{6}-\frac{1}{100}&lt;\frac{X}{50}&lt;\frac{1}{6}+\frac{1}{100}\iff\frac{94}{600}&lt;\frac{X}{50}&lt;\frac{106}{600}$$
+<p>$7.833\cdots&lt;X&lt;8.833\cdots$ → $P(X=8)=0.1510$ (B19와 같은 문제)</p>
+<p><span class="fix">※ 책 수정: 원문은 부등식끼리를 "="로 이었음 → 동치(⇔)</span></p>
+<p class="ans">답: ⑤ 0.1510</p></div></details>
+
+<div class="box sum"><div class="lbl">11주차 한눈에 보기</div>
+<table>
+<tr><th>개념</th><th>공식</th><th>언제</th></tr>
+<tr><td>베르누이 분포 $B(1,p)$</td><td>$f(x)=p^xq^{1-x}\ (x=0,1)$, $E=p$, $V=pq$</td><td>한 번 시행, 성공 1 / 실패 0</td></tr>
+<tr><td>이항분포 $B(n,p)$</td><td>$P(X=x)={}_nC_xp^xq^{n-x}\ (x=0,\cdots,n)$</td><td>$n$번 중 성공 횟수</td></tr>
+<tr><td>이항분포 평균·분산</td><td>$E=np$, $V=npq$, $\sigma=\sqrt{npq}$</td><td>$np, npq$에서 $q=\frac{npq}{np}$</td></tr>
+<tr><td>$E(X^2)$</td><td>$npq+(np)^2$</td><td>A8, A9</td></tr>
+<tr><td>기하분포 $G(p)$</td><td>$f(x)=(1-p)^{x-1}p\ (x=1,2,\cdots)$</td><td>처음 성공까지 시행 횟수</td></tr>
+<tr><td>기하분포 평균·분산</td><td>$E=\frac1p$, $V=\frac{1-p}{p^2}$</td><td>결과만 암기</td></tr>
+<tr><td>꼬리확률·비기억성</td><td>$P(X&gt;n)=q^n$, $P(X&gt;m+n\mid X&gt;n)=P(X&gt;m)=q^m$</td><td>"이미 $n$번 실패했는데…"</td></tr>
+<tr><td>큰수의 법칙</td><td>$\lim_{n\to\infty}P\left(\left|\frac Xn-p\right|&lt;\alpha\right)=1$</td><td>통계적 확률 → 수학적 확률</td></tr>
+<tr><td>표 문제 풀이</td><td>$n(p-\alpha)&lt;x&lt;n(p+\alpha)$의 정수 $x$만 더함</td><td>예제 4-21~4-23, A13, B19</td></tr>
+</table></div>
+</section>
